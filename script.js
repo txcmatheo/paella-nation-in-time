@@ -59,9 +59,7 @@ const creators = [
   {"id": 51, "zone": 3, "name": "Rouzbel", "minecraftName": "Rouzbel", "streamName": "Rouzbel_", "aliases": ["Rouzbel1", "rouzbel1"]},
   {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "streamPlatform": "tiktok", "streamName": "6torres9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
   {"id": 53, "zone": 3, "name": "electroinsanity", "minecraftName": "Electrolnsanity", "streamName": "electroinsanity", "aliases": ["electroinsanity"]},
-  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},  // Organizador. Sin zona fija: la toma de su clase en el servidor (social_classes.json), si la tiene.
-  {"id": 55, "name": "txcmatheo", "minecraftName": "txcmatheo", "aliases": ["txcmatheo"]},
-];
+  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},];
 
 // ---------- Utilidades heredadas del tracker original ----------
 function makeTwitchSlug(name) {
@@ -753,30 +751,6 @@ function findPlayer(entry) {
       .map(normalizeKey).includes(name)));
 }
 
-function addUnknownPlayer(entry) {
-  const name = String(entry.name || entry.username || entry.player || entry.minecraftName || "").trim();
-  if (!name) return null;
-  const id = Math.max(0, ...players.map((player) => player.id)) + 1;
-  const player = {
-    id,
-    name,
-    minecraftName: name,
-    minecraftUuid: entry.uuid ? normalizeKey(entry.uuid) : undefined,
-    streamPlatform: "none",
-    streamName: "",
-    palette: makePalette(name, id),
-    baseSeconds: null,
-    syncedAt: 0,
-    online: null,
-    forcedDead: false,
-    drainRate: 1,
-    zone: null
-  };
-  players.push(player);
-  streamStates.set(id, { status: "none", label: "" });
-  return player;
-}
-
 function applyModPayload(payload, ageMs = 0) {
   const now = performance.now();
   let rosterChanged = false;
@@ -800,12 +774,10 @@ function applyModPayload(payload, ageMs = 0) {
     const seconds = readSeconds(entry);
     if (seconds === null || Number.isNaN(seconds)) return;
 
-    let player = findPlayer(entry);
-    if (!player) {
-      player = addUnknownPlayer(entry);
-      if (!player) return;
-      rosterChanged = true;
-    }
+    // Solo se muestran los jugadores de la lista "creators". Staff, pruebas y cualquier
+    // otra cuenta que mande el servidor se ignoran (no salen ni en el podio ni en los totales).
+    const player = findPlayer(entry);
+    if (!player) return;
 
     const shown = currentSeconds(player);
     const wasState = playerState(player);

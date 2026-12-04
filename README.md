@@ -50,7 +50,7 @@ Lo más simple:
 ]
 ```
 
-También acepta `{ "players": [...] }`, un objeto `{ "NombreMC": segundos }`, el tiempo en `ms`, en `ticks` (1/20 s) o como texto `"DD:HH:MM:SS"`. Los jugadores se emparejan por UUID o nombre de Minecraft con la lista `creators` de `script.js`. Si el mod manda un jugador que no está en la lista, se añade solo (sin canal de stream).
+También acepta `{ "players": [...] }`, un objeto `{ "NombreMC": segundos }`, el tiempo en `ms`, en `ticks` (1/20 s) o como texto `"DD:HH:MM:SS"`. Los jugadores se emparejan por UUID o nombre de Minecraft con la lista `creators` de `script.js`. Si el servidor manda un jugador que no está en la lista (staff, cuentas de prueba…), la web lo ignora: no sale en las tarjetas, ni en el podio, ni en los totales.
 
 ## Publicar en Render (100 % online)
 
