@@ -196,12 +196,127 @@ function avatarUrls(player) {
   ];
 }
 
+// ---------- Cara con las dos capas de la skin ----------
+// Se descarga la skin completa y se dibuja la cara base y, encima, la segunda capa
+// (pelo, gorros, gafas) un poco más grande y con sombra, para que se vea en relieve.
+
+const skinCache = new Map();
+
+function skinUrls(player) {
+  const id = encodeURIComponent(player.minecraftUuid || player.minecraftName);
+  return [
+    `https://mc-heads.net/skin/${id}`,
+    `https://minotar.net/skin/${id}`,
+    `https://crafthead.net/skin/${id}`
+  ];
+}
+
+function loadSkin(player) {
+  const key = String(player.minecraftUuid || player.minecraftName || "").toLowerCase();
+  if (!key) return Promise.reject(new Error("sin nombre"));
+  if (!skinCache.has(key)) {
+    const urls = skinUrls(player);
+    skinCache.set(key, new Promise((resolve, reject) => {
+      const tryUrl = (index) => {
+        if (index >= urls.length) {
+          reject(new Error("sin skin"));
+          return;
+        }
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.decoding = "async";
+        image.onload = () => (image.naturalWidth === 64 && image.naturalHeight >= 32 ? resolve(prepareSkin(image)) : tryUrl(index + 1));
+        image.onerror = () => tryUrl(index + 1);
+        image.src = urls[index];
+      };
+      tryUrl(0);
+    }));
+  }
+  return skinCache.get(key);
+}
+
+// Decide si la segunda capa se dibuja: si está vacía, o es una skin antigua (64x32)
+// con esa zona totalmente opaca (Minecraft tampoco la muestra), solo se pinta la cara base.
+function prepareSkin(image) {
+  let hasOverlay = true;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 8;
+    canvas.height = 8;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 40, 8, 8, 8, 0, 0, 8, 8);
+    const data = context.getImageData(0, 0, 8, 8).data;
+    let opaque = 0;
+    let visible = 0;
+    for (let index = 3; index < data.length; index += 4) {
+      if (data[index] > 0) visible += 1;
+      if (data[index] === 255) opaque += 1;
+    }
+    hasOverlay = visible > 0 && !(image.naturalHeight === 32 && opaque === 64);
+  } catch {
+    hasOverlay = true;
+  }
+  return { image, hasOverlay };
+}
+
+function drawLayeredHead(canvas) {
+  const skin = canvas.skin;
+  const size = Math.round(canvas.parentElement?.getBoundingClientRect().width || 0);
+  if (!skin || !size) return;
+  const ratio = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  canvas.width = size * ratio;
+  canvas.height = size * ratio;
+  const context = canvas.getContext("2d");
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.imageSmoothingEnabled = false;
+
+  // Cada píxel de la capa exterior mide "unit"; los de la base, un píxel de pantalla menos.
+  const unit = Math.max(2, Math.floor(size / 8));
+  const outer = unit * 8;
+  const base = skin.hasOverlay ? (unit - 1) * 8 : outer;
+  const outerAt = (size - outer) / 2;
+  const baseAt = (size - base) / 2;
+
+  context.drawImage(skin.image, 8, 8, 8, 8, baseAt, baseAt, base, base);
+  if (skin.hasOverlay) {
+    context.shadowColor = "rgba(0, 0, 0, 0.55)";
+    context.shadowBlur = unit * 0.7;
+    context.shadowOffsetY = unit * 0.3;
+    context.drawImage(skin.image, 40, 8, 8, 8, outerAt, outerAt, outer, outer);
+  }
+}
+
+const headResizeObserver = "ResizeObserver" in window
+  ? new ResizeObserver((entries) => entries.forEach((entry) => {
+    const canvas = entry.target.querySelector("canvas.layered-head");
+    if (canvas) drawLayeredHead(canvas);
+  }))
+  : null;
+
+function upgradeToLayeredHead(avatar, player) {
+  const token = Symbol("head");
+  avatar.headToken = token;
+  loadSkin(player).then((skin) => {
+    if (avatar.headToken !== token) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "layered-head";
+    canvas.skin = skin;
+    avatar.classList.remove("is-pixel", "has-skin-texture");
+    avatar.replaceChildren(canvas);
+    drawLayeredHead(canvas);
+    headResizeObserver?.observe(avatar);
+  }).catch(() => {
+    // Si no hay skin se queda la cara normal que ya se estaba mostrando.
+  });
+}
+
 function renderMinecraftHead(avatar, player) {
   if (player.skinTexture) {
     renderSkinTexture(avatar, player);
     return;
   }
 
+  upgradeToLayeredHead(avatar, player);
   avatar.classList.remove("is-pixel");
   avatar.classList.remove("has-skin-texture");
   avatar.replaceChildren();
@@ -215,6 +330,8 @@ function renderMinecraftHead(avatar, player) {
   image.loading = "lazy";
   image.src = urls[urlIndex];
   image.addEventListener("error", () => {
+    // Ya se sustituyó por la cara con capas.
+    if (!image.isConnected) return;
     urlIndex += 1;
 
     if (urlIndex < urls.length) {
