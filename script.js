@@ -27,7 +27,7 @@ const creators = [
   {"id": 20, "zone": 2, "name": "keri_tv", "minecraftName": "xKERI_TVx", "streamName": "keri_tv", "aliases": ["keri_tv"]},
   {"id": 21, "zone": 2, "name": "_el_koshi", "streamName": "el_koyi", "aliases": ["_el_koshi", "el_koyi", "thekoyi"]}, // falta nombre de Minecraft
   {"id": 22, "zone": 2, "name": "simonardila", "minecraftName": "Simonardila", "streamName": "simonardila", "aliases": ["simonardila"]},
-  {"id": 23, "zone": 2, "name": "lgalea_", "streamName": "l_galea", "aliases": ["l-galea", "l_galea", "lgalea_"]}, // falta nombre de Minecraft
+  {"id": 23, "zone": 2, "name": "lgalea_", "streamName": "l_galea", "aliases": ["l-galea", "l_galea", "lgalea_"], "minecraftName": "L_Galea"},
   {"id": 24, "zone": 2, "name": "photis._", "minecraftName": "TTVPhotis", "streamName": "phootis", "aliases": ["phootis", "photis._"]},
   {"id": 25, "zone": 2, "name": "fayber_7", "minecraftName": "Fayber_7", "streamName": "fayber_7", "aliases": ["atePlay", "fateplay", "fayber_7"]},
   {"id": 26, "zone": 2, "name": "carlogato_", "minecraftName": "CarloGato", "streamPlatform": "kick", "streamName": "CarloGato", "aliases": ["CarloGato", "CarloGato_", "carlogato_"]},
