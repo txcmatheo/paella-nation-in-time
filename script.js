@@ -59,7 +59,8 @@ const creators = [
   {"id": 51, "zone": 3, "name": "Rouzbel", "minecraftName": "Rouzbel", "streamName": "Rouzbel_", "aliases": ["Rouzbel1", "rouzbel1"]},
   {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "streamPlatform": "tiktok", "streamName": "6torres9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
   {"id": 53, "zone": 3, "name": "electroinsanity", "minecraftName": "Electrolnsanity", "streamName": "electroinsanity", "aliases": ["electroinsanity"]},
-  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},
+  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},  // Organizador. Sin zona fija: la toma de su clase en el servidor (social_classes.json), si la tiene.
+  {"id": 55, "name": "txcmatheo", "minecraftName": "txcmatheo", "aliases": ["txcmatheo"]},
 ];
 
 // ---------- Utilidades heredadas del tracker original ----------
