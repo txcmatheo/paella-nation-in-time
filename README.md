@@ -15,32 +15,29 @@ Cuando el tiempo de alguien sube o baja de golpe (pago, robo, premio), la tarjet
 
 ## Zonas
 
-Los jugadores están repartidos en Zona 1 (ricos), Zona 2 (media) y Zona 3 (pobre). La zona sale de la clase que el mod tiene en `config/pit/social_classes.json` (`alta`/`media`/`baja`). Si el mod no la envía, se usa la que pone `zone` en la lista `creators` de `script.js`. Arriba de la página hay un resumen por zona y, si haces clic en una, se filtran sus jugadores.
+Los jugadores están repartidos en Zona 1 (ricos), Zona 2 (media) y Zona 3 (pobre). La zona sale de la clase que tenga el jugador en `config/pit/social_classes.json` del servidor (`alta`/`media`/`baja`). Si no tiene, se usa la que pone `zone` en la lista `creators` de `script.js`. Arriba de la página hay un resumen por zona y, si haces clic en una, se filtran sus jugadores.
 
-## Conexión con el mod
+## Conexión con el servidor de Minecraft
 
-El mod del evento ya trae la exportación: ver `WEB_EXPORT.md` en el código del mod. Con el modo A:
+El mod del evento (`pit`) no se modifica. Los datos los envía un addon aparte, **pit-web-bridge**, que se pone en `mods/` junto a pit. Lee el tiempo con la API pública de pit (la misma que usa su panel de admin) y lo manda a la web. Se configura en `config/pit-web-bridge.json`.
 
-```
-MOD_API_URL=http://IP-DEL-SERVER:8765/paella/time MOD_API_TOKEN=<token de web_export.json> npm start
-```
+La página pide los datos a `/api/time` cada 5 s (se cambia en `PAELLA_TIME_CONFIG`, dentro de `index.html`). `server.js` los obtiene de una de estas dos formas:
 
-
-La página pide los datos a `/api/time` cada 5 s (se cambia en `PAELLA_TIME_CONFIG`, dentro de `index.html`). `server.js` obtiene esos datos de una de estas dos formas:
-
-**A. El servidor le pide los datos al mod (pull)**
-
-```
-MOD_API_URL=http://IP-DEL-SERVIDOR:PUERTO/ruta MOD_API_TOKEN=opcional npm start
-```
-
-**B. El mod envía los datos al servidor (push)**
+**A. El addon envía los datos a la web (push, el que se usa en Render)**
 
 ```
 MOD_PUSH_TOKEN=un-secreto npm start
 ```
 
-El mod hace `POST /api/time` con `Authorization: Bearer un-secreto` y el JSON en el cuerpo.
+El addon hace `POST /api/time` con `Authorization: Bearer un-secreto` y el JSON en el cuerpo.
+
+**B. La web le pide los datos al addon (pull)**
+
+Con `http_enabled: true` en `config/pit-web-bridge.json` y el puerto abierto:
+
+```
+MOD_API_URL=http://IP-DEL-SERVIDOR:8765/paella/time MOD_API_TOKEN=<http_token> npm start
+```
 
 ### Formato que entiende la página
 
@@ -60,7 +57,7 @@ También acepta `{ "players": [...] }`, un objeto `{ "NombreMC": segundos }`, el
 1. Sube esta carpeta a un repositorio de GitHub.
 2. En render.com: **New → Blueprint**, elige el repositorio. Render lee `render.yaml` y crea el servicio.
 3. En el servicio, pestaña **Environment**, copia el valor de `MOD_PUSH_TOKEN`.
-4. En el servidor de Minecraft, en `config/pit/web_export.json`:
+4. En el servidor de Minecraft, con `pit-web-bridge` en `mods/`, en `config/pit-web-bridge.json`:
    ```json
    "push_url": "https://paella-in-time.onrender.com/api/time",
    "push_token": "<MOD_PUSH_TOKEN>"
