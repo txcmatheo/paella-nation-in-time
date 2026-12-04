@@ -185,70 +185,131 @@ async function handleKickLive(request, response) {
 // ---------- Skins de Minecraft desde Mojang ----------
 // GET /api/skin/<nombre o uuid> devuelve el PNG de la skin actual, pedido a la API oficial de Mojang.
 // Los servicios públicos (mc-heads, minotar…) a veces dan skins viejas o la de Steve; esto no.
-// Se guarda en memoria 6 h (los fallos, 15 min) para no pasar del límite de peticiones de Mojang.
+// - Las peticiones a Mojang van en cola (de dos en dos) y se reintentan si Mojang pide esperar (429).
+// - Caché en memoria: skin o "esa cuenta no existe" 6 h; errores o límite, solo 1 min.
+// - La cabecera X-Skin-Status dice qué pasó (ok, no-account, no-skin, rate-limit, error).
 
 const SKIN_TTL_MS = 6 * 60 * 60 * 1000;
-const SKIN_FAIL_TTL_MS = 15 * 60 * 1000;
+const SKIN_RETRY_MS = 60 * 1000;
 const skinCache = new Map();
 const skinInFlight = new Map();
 
+// Cola sencilla: como mucho 2 peticiones a Mojang a la vez y un pequeño respiro entre ellas.
+const mojangQueue = [];
+let mojangActive = 0;
+function mojangFetch(url) {
+  return new Promise((resolve, reject) => {
+    mojangQueue.push({ url, resolve, reject });
+    pumpMojangQueue();
+  });
+}
+function pumpMojangQueue() {
+  while (mojangActive < 2 && mojangQueue.length) {
+    const job = mojangQueue.shift();
+    mojangActive += 1;
+    fetch(job.url, { signal: AbortSignal.timeout(8000), headers: { "User-Agent": "paella-nation-in-time" } })
+      .then(job.resolve, job.reject)
+      .finally(() => setTimeout(() => { mojangActive -= 1; pumpMojangQueue(); }, 120));
+  }
+}
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+class SkinError extends Error {}
+
+// Pide una URL de Mojang; si responde 429 espera y reintenta un par de veces.
+async function mojangGet(url) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await mojangFetch(url);
+    if (response.status !== 429) return response;
+    await wait(1500 * (attempt + 1));
+  }
+  return { status: 429, ok: false };
+}
+
+async function lookupUuid(name) {
+  const urls = [
+    `https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(name)}`,
+    `https://api.minecraftservices.com/minecraft/profile/lookup/name/${encodeURIComponent(name)}`
+  ];
+  let limited = false;
+  for (const url of urls) {
+    const response = await mojangGet(url);
+    if (response.status === 200) {
+      const body = await response.json().catch(() => ({}));
+      if (body.id) return body.id;
+    }
+    if (response.status === 204 || response.status === 404) return null;
+    if (response.status === 429) limited = true;
+  }
+  throw new SkinError(limited ? "rate-limit" : "error");
+}
+
 async function fetchMojangSkin(id) {
-  const signal = () => AbortSignal.timeout(8000);
   let uuid = id.replace(/-/g, "");
   if (!/^[0-9a-f]{32}$/i.test(uuid)) {
-    const profile = await fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(id)}`, { signal: signal() });
-    if (!profile.ok) return null;
-    uuid = (await profile.json()).id;
-    if (!uuid) return null;
+    uuid = await lookupUuid(id);
+    if (!uuid) return { status: "no-account" };
   }
-  const session = await fetch(`https://sessionserver.mojang.com/session/minecraft/profile/${uuid}`, { signal: signal() });
-  if (!session.ok) return null;
+  const session = await mojangGet(`https://sessionserver.mojang.com/session/minecraft/profile/${uuid}`);
+  if (session.status === 204 || session.status === 404) return { status: "no-account" };
+  if (session.status === 429) throw new SkinError("rate-limit");
+  if (!session.ok) throw new SkinError("error");
   const property = ((await session.json()).properties || []).find((item) => item.name === "textures");
-  if (!property) return null;
-  const textures = JSON.parse(Buffer.from(property.value, "base64").toString("utf8")).textures || {};
+  const textures = property ? JSON.parse(Buffer.from(property.value, "base64").toString("utf8")).textures || {} : {};
   const skinUrl = textures.SKIN && textures.SKIN.url;
-  // Sin skin propia: que el navegador use su respaldo.
-  if (!skinUrl) return null;
-  const image = await fetch(skinUrl.replace(/^http:/, "https:"), { signal: signal() });
-  if (!image.ok) return null;
-  return Buffer.from(await image.arrayBuffer());
+  // Sin skin propia (Steve/Alex por defecto): que el navegador use su respaldo.
+  if (!skinUrl) return { status: "no-skin" };
+  const image = await fetch(skinUrl.replace(/^http:/, "https:"), { signal: AbortSignal.timeout(8000) });
+  if (!image.ok) throw new SkinError("error");
+  return { status: "ok", png: Buffer.from(await image.arrayBuffer()) };
 }
 
 async function handleSkin(request, response, pathname) {
-  const id = decodeURIComponent(pathname.slice("/api/skin/".length));
+  let id = "";
+  try { id = decodeURIComponent(pathname.slice("/api/skin/".length)); } catch { id = ""; }
   if (!/^[A-Za-z0-9_]{1,16}$/.test(id) && !/^[0-9a-fA-F-]{32,36}$/.test(id)) {
     sendJson(response, 400, { ok: false, error: "Nombre inválido" });
     return;
   }
   const key = id.toLowerCase();
   const cached = skinCache.get(key);
-  let png = cached && Date.now() - cached.at < (cached.png ? SKIN_TTL_MS : SKIN_FAIL_TTL_MS) ? cached.png : undefined;
+  let result = cached && Date.now() - cached.at < cached.ttl ? cached.result : undefined;
 
-  if (png === undefined) {
+  if (result === undefined) {
     if (!skinInFlight.has(key)) {
       skinInFlight.set(key, fetchMojangSkin(id)
-        .catch(() => null)
-        .then((result) => {
+        .catch((error) => {
+          const status = error instanceof SkinError ? error.message : "error";
+          console.warn(`[skin] ${id}: ${status}${error instanceof SkinError ? "" : ` (${error.message})`}`);
+          return { status };
+        })
+        .then((value) => {
           if (skinCache.size > 1000) skinCache.clear();
-          skinCache.set(key, { at: Date.now(), png: result });
-          return result;
+          const lasting = value.status === "ok" || value.status === "no-account" || value.status === "no-skin";
+          skinCache.set(key, { at: Date.now(), ttl: lasting ? SKIN_TTL_MS : SKIN_RETRY_MS, result: value });
+          return value;
         })
         .finally(() => skinInFlight.delete(key)));
     }
-    png = await skinInFlight.get(key);
+    result = await skinInFlight.get(key);
   }
 
-  if (!png) {
-    response.writeHead(404, { "Cache-Control": "public, max-age=600" });
+  if (result.status !== "ok") {
+    const lasting = result.status === "no-account" || result.status === "no-skin";
+    response.writeHead(lasting ? 404 : 503, {
+      "X-Skin-Status": result.status,
+      "Cache-Control": lasting ? "public, max-age=3600" : "no-store"
+    });
     response.end();
     return;
   }
   response.writeHead(200, {
     "Content-Type": "image/png",
-    "Content-Length": png.length,
+    "Content-Length": result.png.length,
+    "X-Skin-Status": "ok",
     "Cache-Control": "public, max-age=3600"
   });
-  response.end(png);
+  response.end(result.png);
 }
 
 function serveStatic(request, response) {

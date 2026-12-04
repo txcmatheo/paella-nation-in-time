@@ -48,7 +48,7 @@ const creators = [
   {"id": 40, "zone": 3, "name": "javiamf", "minecraftName": "javiamf", "streamName": "javiamf", "aliases": ["javiamf"]},
   {"id": 41, "zone": 3, "name": "lara.daniel___", "streamName": "d4ni_jr", "aliases": ["d4ni_jr", "lara.daniel___"]}, // falta nombre de Minecraft
   {"id": 42, "zone": 3, "name": "Shustine", "minecraftName": "Shustineuwu", "streamName": "shustineuwu", "aliases": ["Shustine", "shustineuwu"]},
-  {"id": 43, "zone": 3, "name": "ishadownplay", "minecraftName": "iShadownplay", "streamName": "ishadownplay", "aliases": ["ishadownplay"]},
+  {"id": 43, "zone": 3, "name": "ishadownplay", "minecraftName": "iShadowMC", "streamName": "ishadownplay", "aliases": ["ishadownplay", "iShadownplay"]},
   {"id": 44, "zone": 3, "name": "ouroflamel", "streamName": "ouroflamel", "aliases": ["ouroflamel"]}, // falta nombre de Minecraft
   {"id": 45, "zone": 3, "name": "copitocosplay", "streamName": "CopitoSan", "aliases": ["CopitoSan", "copitocosplay"]}, // falta nombre de Minecraft
   {"id": 46, "zone": 3, "name": "mishellgomeez", "minecraftName": "MishellGomez", "streamName": "mishellgomez", "aliases": ["Mishell", "mishellgomeez", "mishellgomez"]},
