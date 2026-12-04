@@ -5,18 +5,18 @@
 const creators = [
   // ---- Zona 1 · Ricos ----
   {"id": 1, "zone": 1, "name": "harimsito_xd", "streamPlatform": "kick", "streamName": "harimsito-xd", "aliases": ["harimsito-xd", "harimsito_xd"]}, // falta nombre de Minecraft
-  {"id": 2, "zone": 1, "name": "ValentinaRogil", "aliases": ["ValentinaRogil", "valentinarogil"]}, // falta nombre de Minecraft
+  {"id": 2, "zone": 1, "name": "ValentinaRogil", "streamName": "valentinarogil", "aliases": ["ValentinaRogil", "valentinarogil"]}, // falta nombre de Minecraft
   {"id": 3, "zone": 1, "name": "soypiini", "minecraftName": "soypiini", "streamName": "soypiini", "aliases": ["Soypiini"]},
   {"id": 4, "zone": 1, "name": "xeljota", "streamName": "xeljota", "aliases": ["xeljota"]}, // falta nombre de Minecraft
-  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "aliases": ["Ari_Escamilla"]}, // falta nombre de Minecraft
+  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla"]}, // falta nombre de Minecraft
   {"id": 6, "zone": 1, "name": "Bambirini", "minecraftName": "Bambirinii", "streamName": "bambirini", "aliases": ["Bambirini", "bambirini", "bambirini1", "bambiriniii"]},
-  {"id": 7, "zone": 1, "name": "the_bori__", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
+  {"id": 7, "zone": 1, "name": "the_bori__", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
   {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
-  {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl", "aliases": ["papikayl_", "papikayll"]},
+  {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl_", "aliases": ["papikayl_", "papikayll"]},
   {"id": 10, "zone": 1, "name": "matcrash15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]}, // falta nombre de Minecraft
   {"id": 11, "zone": 1, "name": "frank_gamer.20", "streamPlatform": "kick", "streamName": "frank-gamer19", "aliases": ["frank-gamer19", "frank_gamer.20"]}, // falta nombre de Minecraft
   {"id": 12, "zone": 1, "name": "sompra.ez", "streamName": "elsompra", "aliases": ["elsompra", "sompra.ez", "sompraez"]}, // falta nombre de Minecraft
-  {"id": 13, "zone": 1, "name": "litrphof", "aliases": ["litrph", "litrphof", "litrphtwitch"]}, // falta nombre de Minecraft
+  {"id": 13, "zone": 1, "name": "litrphof", "streamName": "litrph", "aliases": ["litrph", "litrphof", "litrphtwitch"]}, // falta nombre de Minecraft
   {"id": 14, "zone": 1, "name": "svkotto", "streamName": "svkottoo", "aliases": ["svkotto", "svkottoo"]}, // falta nombre de Minecraft
   {"id": 15, "zone": 1, "name": "Ivaneofi", "minecraftName": "ivaneofi", "streamName": "ivaneofi", "aliases": ["Ivaneofi"]},
   {"id": 16, "zone": 1, "name": "luisdjg_", "streamName": "luisdjg_", "aliases": ["luisdjg_"]}, // falta nombre de Minecraft
@@ -29,20 +29,20 @@ const creators = [
   {"id": 22, "zone": 2, "name": "simonardila", "minecraftName": "Simonardila", "streamName": "simonardila", "aliases": ["simonardila"]},
   {"id": 23, "zone": 2, "name": "lgalea_", "streamName": "l_galea", "aliases": ["l-galea", "l_galea", "lgalea_"]}, // falta nombre de Minecraft
   {"id": 24, "zone": 2, "name": "photis._", "minecraftName": "TTVPhotis", "streamName": "phootis", "aliases": ["phootis", "photis._"]},
-  {"id": 25, "zone": 2, "name": "fayber_7", "minecraftName": "Fayber_7", "streamPlatform": "kick", "streamName": "fateplay", "aliases": ["atePlay", "fateplay", "fayber_7"]},
+  {"id": 25, "zone": 2, "name": "fayber_7", "minecraftName": "Fayber_7", "streamName": "fayber_7", "aliases": ["atePlay", "fateplay", "fayber_7"]},
   {"id": 26, "zone": 2, "name": "carlogato_", "minecraftName": "carlogato", "streamPlatform": "kick", "streamName": "CarloGato", "aliases": ["CarloGato", "CarloGato_", "carlogato_"]},
   {"id": 27, "zone": 2, "name": "kelosg7", "minecraftName": "kelosg7", "streamName": "kelosg7", "aliases": []},
   {"id": 28, "zone": 2, "name": "MilzyVT", "minecraftName": "MilzyVT", "streamName": "milzyvt", "aliases": ["milzyvt", "milzyvtuber"]},
   {"id": 29, "zone": 2, "name": "nicole_pumm", "streamName": "nicole_pumm", "aliases": ["nicole_pumm"]}, // falta nombre de Minecraft
   {"id": 30, "zone": 2, "name": "sandia.enjoyer", "minecraftName": "saaandia", "streamName": "sandia_enjoyer", "aliases": ["sandia.enjoyer", "sandia_enjoyer"]},
-  {"id": 31, "zone": 2, "name": "luna_xfs04", "aliases": ["luna_xfs04"]}, // falta nombre de Minecraft
-  {"id": 32, "zone": 2, "name": "grena__rd", "aliases": ["grena__rd"]}, // falta nombre de Minecraft
+  {"id": 31, "zone": 2, "name": "luna_xfs04", "streamPlatform": "kick", "streamName": "luna-xfs04", "aliases": ["luna_xfs04"]}, // falta nombre de Minecraft
+  {"id": 32, "zone": 2, "name": "grena__rd", "streamPlatform": "kick", "streamName": "grena-rd", "aliases": ["grena__rd"]}, // falta nombre de Minecraft
   {"id": 33, "zone": 2, "name": "mrgolden.20", "streamName": "mrgolden20", "aliases": ["mrgolden.20", "mrgolden20"]}, // falta nombre de Minecraft
   {"id": 34, "zone": 2, "name": "barbiediosa9", "streamName": "barbiediosa", "aliases": ["barbiediosa", "barbiediosa9"]}, // falta nombre de Minecraft
   {"id": 35, "zone": 2, "name": "lapecosagg", "streamName": "lapecosagg", "aliases": ["lapecosagg"]}, // falta nombre de Minecraft
   {"id": 36, "zone": 2, "name": "sutd33", "minecraftName": "sutd33", "streamName": "sutd33", "aliases": []},
   // ---- Zona 3 · Pobre ----
-  {"id": 37, "zone": 3, "name": "SrDadaTV", "aliases": ["SrDadaTV"]}, // falta nombre de Minecraft
+  {"id": 37, "zone": 3, "name": "SrDadaTV", "streamName": "SrDadaTV", "aliases": ["SrDadaTV"]}, // falta nombre de Minecraft
   {"id": 38, "zone": 3, "name": "valdrocck", "streamName": "valdrocck", "aliases": ["valdrocck", "valdrocckofic"]}, // falta nombre de Minecraft
   {"id": 39, "zone": 3, "name": "josueee_ry", "aliases": ["josueee_ry"]}, // falta nombre de Minecraft
   {"id": 40, "zone": 3, "name": "javiamf", "streamName": "javiamf", "aliases": ["javiamf"]}, // falta nombre de Minecraft
@@ -56,10 +56,10 @@ const creators = [
   {"id": 48, "zone": 3, "name": "ekco01", "minecraftName": "Ekco01", "streamName": "ekco_01", "aliases": ["ekco01", "ekco_01"]},
   {"id": 49, "zone": 3, "name": "Abdara", "minecraftName": "abdara", "streamName": "abdara12", "aliases": ["Abdara", "abdara.12", "abdara12"]},
   {"id": 50, "zone": 3, "name": "fefoneitor6", "minecraftName": "fefoneitor", "streamName": "fefoneitor", "aliases": ["fefoneitor6"]},
-  {"id": 51, "zone": 3, "name": "Rouzbel", "minecraftName": "Rouzbel", "streamName": "Rouzbel1", "aliases": ["Rouzbel1", "rouzbel1"]},
-  {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
+  {"id": 51, "zone": 3, "name": "Rouzbel", "minecraftName": "Rouzbel", "streamName": "Rouzbel_", "aliases": ["Rouzbel1", "rouzbel1"]},
+  {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "streamPlatform": "tiktok", "streamName": "6torres9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
   {"id": 53, "zone": 3, "name": "electroinsanity", "minecraftName": "Electrolnsanity", "streamName": "electroinsanity", "aliases": ["electroinsanity"]},
-  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi_", "aliases": ["litdeivi", "litdeivi_"]},
+  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},
 ];
 
 // ---------- Utilidades heredadas del tracker original ----------
