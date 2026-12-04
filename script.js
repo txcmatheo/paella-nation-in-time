@@ -191,10 +191,10 @@ function avatarUrls(player) {
 
   const name = encodeURIComponent(player.minecraftName);
   return [
+    `https://minotar.net/helm/${name}/128`,
+    `https://crafthead.net/avatar/${name}/128`,
     `https://mc-heads.net/avatar/${name}/128.png`,
     `https://api.mcheads.org/head/${name}/128`,
-    `https://crafthead.net/avatar/${name}/128`,
-    `https://minotar.net/helm/${name}/128`,
     `https://visage.surgeplay.com/face/128/${name}`
   ];
 }
@@ -207,10 +207,11 @@ const skinCache = new Map();
 
 function skinUrls(player) {
   const id = encodeURIComponent(player.minecraftUuid || player.minecraftName);
+  // Minotar va primero: devuelve la skin actual de Mojang. mc-heads a veces guarda skins viejas.
   return [
-    `https://mc-heads.net/skin/${id}`,
     `https://minotar.net/skin/${id}`,
-    `https://crafthead.net/skin/${id}`
+    `https://crafthead.net/skin/${id}`,
+    `https://mc-heads.net/skin/${id}`
   ];
 }
 
