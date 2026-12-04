@@ -1,8 +1,8 @@
 {
-  "name": "paella-games-tracker",
+  "name": "paella-nation-in-time",
   "version": "1.0.0",
   "private": true,
-  "description": "Rastreador de supervivencia para Paella Games con avatares Minecraft y estado de stream en Kick.",
+  "description": "Reloj de tiempo de vida de los jugadores de Paella Nation In Time, conectado al mod del evento.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

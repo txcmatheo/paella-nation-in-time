@@ -1,127 +1,68 @@
+// Participantes de Paella Nation In Time por zona (1 = ricos, 2 = media, 3 = pobre).
+// Datos sacados de "PROYECTO PAELLA IN TIME - INVITADOS.pdf" y del evento anterior.
+// minecraftName: nombre en el servidor. aliases: otros nombres (IG, Twitch, Kick, TikTok); la web
+// también los usa para reconocer al jugador cuando el mod manda su nombre de Minecraft.
 const creators = [
-  { id: 1, name: "simonardila", minecraftName: "Simonardila", twitchName: "simonardila", profileUrl: "https://es.namemc.com/profile/Simonardila.1" },
-  { id: 2, name: "vani_stunt18", minecraftName: "VaniStunt18", twitchName: "vani_stunt18", profileUrl: "https://es.namemc.com/profile/VaniStunt18.1" },
-  { id: 3, name: "simple_ianx", minecraftName: "X_ianx_X", twitchName: "simple_ianx", profileUrl: "https://es.namemc.com/profile/X_ianx_X.1" },
-  { id: 4, name: "ishadownplay", minecraftName: "iShadowMC", twitchName: "ishadownplay", profileUrl: "https://es.namemc.com/profile/iShadowMC.6" },
-  { id: 5, name: "ammiwangpiro", minecraftName: "AmmiWangpiro", twitchName: "ammiwangpiro", profileUrl: "https://es.namemc.com/profile/AmmiWangpiro.1" },
-  { id: 6, name: "natoovr", minecraftName: "NatooVR", twitchName: "natoovr", profileUrl: "https://es.namemc.com/profile/NatooVR.1" },
-  { id: 7, name: "shustineuwu", minecraftName: "Shustineuwu", twitchName: "shustineuwu", profileUrl: "https://es.namemc.com/profile/Shustineuwu.1" },
-  { id: 8, name: "ekoo_01", minecraftName: "Ekco01", twitchName: "ekoo_01", profileUrl: "https://es.namemc.com/profile/Ekco01.1" },
-  { id: 9, name: "rouzbel", minecraftName: "Rouzbel", twitchName: "rouzbel_", profileUrl: "https://es.namemc.com/profile/Rouzbel.1" },
-  { id: 10, name: "felipancreaz", minecraftName: "felipancreaz", twitchName: "felipancreaz", profileUrl: "https://es.namemc.com/profile/felipancreaz.1" },
-  { id: 11, name: "zitrocol", minecraftName: "zitrocol", streamName: "zitrocol", profileUrl: "https://es.namemc.com/profile/zitrocol.1" },
-  { id: 12, name: "thedalex", minecraftName: "TheDalex_YT", streamPlatform: "kick", streamName: "thedalex-yt", profileUrl: "https://es.namemc.com/profile/TheDalex_YT.1" },
-  { id: 13, name: "keri_tv", minecraftName: "keri__tv", streamName: "keri_tv", profileUrl: "https://es.namemc.com/profile/keri__tv.1" },
-  { id: 14, name: "deibybicho", minecraftName: "Deiby777", streamName: "deibybicho_", profileUrl: "https://es.namemc.com/profile/Deiby777.1" },
-  { id: 15, name: "litdeivi", minecraftName: "litdeivi", streamName: "litdeivi", profileUrl: "https://es.namemc.com/profile/LITDEIVI.1" },
-  { id: 16, name: "ivanguz_23", minecraftName: "ivanguz23_", streamName: "ivanguz_23", profileUrl: "https://es.namemc.com/profile/ivanguz23_.1" },
-  { id: 17, name: "sutd33", minecraftName: "sutd33", streamName: "sutd33", profileUrl: "https://es.namemc.com/profile/sutd33.1" },
-  { id: 18, name: "thefoquitasc", minecraftName: "TheFoquita", streamName: "thefoquitasc", profileUrl: "https://es.namemc.com/profile/TheFoquita.1" },
-  { id: 19, name: "chinabalaslocas", minecraftName: "Chinabalaslocas", streamName: "chinabalaslocas", profileUrl: "https://es.namemc.com/profile/Chinabalaslocas.1" },
-  { id: 20, name: "darkiuns", minecraftName: "bobishey22", streamName: "darkiuns", profileUrl: "https://es.namemc.com/profile/bobishey22.1" },
-  { id: 21, name: "kelosg7", minecraftName: "kelosg7", streamName: "kelosg7", profileUrl: "https://es.namemc.com/profile/kelosg7.1" },
-  { id: 22, name: "iamchewi", minecraftName: "ChewiGod", streamName: "iamchewi", profileUrl: "https://es.namemc.com/profile/ChewiGod.1" },
-  { id: 23, name: "soyvima", minecraftName: "soyvima", streamName: "soyvima", profileUrl: "https://es.namemc.com/profile/soyvima.1" },
-  { id: 24, name: "florezfz", minecraftName: "FlorezFz9", minecraftUuid: "e6b1c095cfa94441a736d37f4e7a4c1d", skinTexture: "https://textures.minecraft.net/texture/64d535c3410e1e26f2651f47603b75af28e7432a755d9c77b89008acf80a2952", streamName: "florezfz", profileUrl: "https://es.namemc.com/profile/FlorezFz9.1" },
-  { id: 25, name: "mal_g", minecraftName: "Mal_G", streamName: "mal_g", profileUrl: "https://es.namemc.com/profile/Mal_G.1" },
-  { id: 26, name: "idkponque", minecraftName: "idkponque", minecraftUuid: "d3f04ba0f2494b9585618d6ca7974e83", skinTexture: "https://textures.minecraft.net/texture/8686a50191fd868e6399a16a0e704b5f7ab4a1d20f3b504b63ee46ead91125aa", streamName: "idkponque", profileUrl: "https://es.namemc.com/profile/idkponque.1" },
-  { id: 27, name: "fre-soil", minecraftName: "fre_soil", streamPlatform: "kick", streamName: "fre-soil", profileUrl: "https://es.namemc.com/profile/fre_soil.1" },
-  { id: 28, name: "sebasconlimon", minecraftName: "sebasconlimon", streamName: "sebasconlimon", profileUrl: "https://es.namemc.com/profile/sebasconlimon.1" },
-  { id: 29, name: "papikayl", minecraftName: "papikayl", streamName: "papikayl", profileUrl: "https://es.namemc.com/profile/papikayl.1" },
-  { id: 30, name: "keideota_", minecraftName: "keideota", streamName: "keideota_", profileUrl: "https://es.namemc.com/profile/keideota.1" },
-  { id: 31, name: "milzyvt", minecraftName: "milzyvt", streamName: "milzyvt", profileUrl: "https://es.namemc.com/profile/milzyvt.1" },
-  { id: 32, name: "ttvmichii", minecraftName: "TTVmichii1", streamPlatform: "kick", streamName: "ttvmichii", profileUrl: "https://es.namemc.com/profile/TTVmichii1.1" },
-  { id: 33, name: "lilwill7", minecraftName: "LilWill7_", streamName: "lilwill7_", profileUrl: "https://es.namemc.com/profile/LilWill7_.1" },
-  { id: 34, name: "f1r3m4n007", minecraftName: "f1r3m4n007", streamName: "f1r3m4n007", profileUrl: "https://es.namemc.com/profile/f1r3m4n007.1" },
-  { id: 35, name: "sregg0", minecraftName: "sregg0", streamName: "sregg0", profileUrl: "https://es.namemc.com/profile/sregg0.1" },
-  { id: 36, name: "mishellgomez", minecraftName: "MishellGomez", streamName: "mishellgomez", profileUrl: "https://es.namemc.com/profile/MishellGomez.1" },
-  { id: 37, name: "gatronnn", minecraftName: "Gatronn", streamName: "gatronnn", profileUrl: "https://es.namemc.com/profile/Gatronn.1" },
-  { id: 38, name: "arekipito", minecraftName: "KIPITOSTW", streamName: "arekipito", profileUrl: "https://es.namemc.com/profile/KIPITOSTW.1" },
-  { id: 39, name: "carlogato", minecraftName: "carlogato", streamPlatform: "kick", streamName: "carlogato", profileUrl: "https://es.namemc.com/profile/carlogato.1" },
-  { id: 40, name: "soypiini", minecraftName: "soypiini", streamName: "soypiini", profileUrl: "https://es.namemc.com/profile/soypiini.1" },
-  { id: 41, name: "sandia_enjoyer", minecraftName: "saaandia", streamName: "sandia_enjoyer", profileUrl: "https://es.namemc.com/profile/saaandia.1" },
-  { id: 42, name: "electroinsanity", minecraftName: "Electrolnsanity", streamName: "electroinsanity", profileUrl: "https://es.namemc.com/profile/Electrolnsanity.1" },
-  { id: 43, name: "sirpandebono", minecraftName: "sirpandebono", streamName: "sirpandebono_", profileUrl: "https://es.namemc.com/profile/sirpandebono.1" },
-  { id: 44, name: "fayber_7", minecraftName: "Fayber_7", streamName: "fayber_7", profileUrl: "https://es.namemc.com/profile/Fayber_7.1" },
-  { id: 45, name: "kadficaaa", minecraftName: "kadficaaa", streamName: "kadficaaa", profileUrl: "https://es.namemc.com/profile/kadficaaa.1" },
-  { id: 46, name: "6torres9", minecraftName: "6MrMike9", streamPlatform: "tiktok", streamName: "6torres9", profileUrl: "https://es.namemc.com/profile/6MrMike9.1" },
-  { id: 47, name: "veroskky", minecraftName: "Veroskky", streamName: "veroskky", profileUrl: "https://es.namemc.com/profile/Veroskky.1" },
-  { id: 48, name: "combatlizard8", minecraftName: "Combatlizard8", streamName: "combatlizard8", profileUrl: "https://es.namemc.com/profile/Combatlizard8.1" },
-  { id: 49, name: "fefoneitor", minecraftName: "fefoneitor", streamName: "fefoneitor", profileUrl: "https://es.namemc.com/profile/fefoneitor.1" },
-  { id: 50, name: "elsleevz", minecraftName: "ElSleevzVLT", streamPlatform: "kick", streamName: "elsleevz", profileUrl: "https://es.namemc.com/profile/ElSleevzVLT.1" },
-  { id: 51, name: "bambirini", minecraftName: "Bambirinii", streamName: "bambirini", profileUrl: "https://es.namemc.com/profile/Bambirinii.1" },
-  { id: 52, name: "vaalerinavzz", minecraftName: "VaalerinaVzz", streamName: "vaalerinavzz", profileUrl: "https://es.namemc.com/profile/VaalerinaVzz.1" },
-  { id: 53, name: "mochi9706", minecraftName: "Mochi9706", streamName: "mochi9706", profileUrl: "https://es.namemc.com/profile/Mochi9706.1" },
-  { id: 54, name: "phootis", minecraftName: "TTVPhotis", streamName: "phootis", profileUrl: "https://es.namemc.com/profile/TTVPhotis.1" },
-  { id: 55, name: "ivaneofi", minecraftName: "ivaneofi", streamName: "ivaneofi", profileUrl: "https://es.namemc.com/profile/ivaneofi.1" },
-  { id: 56, name: "fateplay", minecraftName: "FatePlay_", streamPlatform: "kick", streamName: "fateplay", profileUrl: "https://es.namemc.com/profile/FatePlay_.1" },
-  { id: 57, name: "myreiden17", minecraftName: "myreiden17", streamName: "myreiden17", profileUrl: "https://es.namemc.com/profile/myreiden17.1" },
-  { id: 58, name: "miguefly", minecraftName: "miguefly", streamName: "miguefly", profileUrl: "https://es.namemc.com/profile/miguefly.1" },
-  { id: 59, name: "nathalia_gr1", minecraftName: "nathalia_gr1", streamName: "nattsie", profileUrl: "https://es.namemc.com/profile/nathalia_gr1.1" },
-  { id: 60, name: "TitoElBambinoXD ", minecraftName: "TitoElBambinoXD", streamName: "TitoElBambinoXD ", profileUrl: "https://es.namemc.com/profile/TitoElBambinoXD.1" },
-  { id: 61, name: "Ale555YT", minecraftName: "Ale555YT", streamName: "Ale555TV", profileUrl: "https://es.namemc.com/profile/Ale555YT.1" },
-  { id: 62, name: "pattysousou", minecraftName: "pdsousa16", streamName: "pattysousou", profileUrl: "https://es.namemc.com/profile/pdsousa16.1" },
-  { id: 63, name: "dawnhasashi", minecraftName: "the1dawn", streamName: "dawnhasashi", profileUrl: "https://es.namemc.com/profile/the1dawn.1" },
-  { id: 64, name: "tifani10p", minecraftName: "Tifan1p", streamName: "tifani10p", profileUrl: "https://es.namemc.com/profile/Tifan1p.1" },
+  // ---- Zona 1 · Ricos ----
+  {"id": 1, "zone": 1, "name": "harimsito_xd", "streamPlatform": "kick", "streamName": "harimsito-xd", "aliases": ["harimsito-xd", "harimsito_xd"]}, // falta nombre de Minecraft
+  {"id": 2, "zone": 1, "name": "ValentinaRogil", "aliases": ["ValentinaRogil", "valentinarogil"]}, // falta nombre de Minecraft
+  {"id": 3, "zone": 1, "name": "soypiini", "minecraftName": "soypiini", "streamName": "soypiini", "aliases": ["Soypiini"]},
+  {"id": 4, "zone": 1, "name": "xeljota", "streamName": "xeljota", "aliases": ["xeljota"]}, // falta nombre de Minecraft
+  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "aliases": ["Ari_Escamilla"]}, // falta nombre de Minecraft
+  {"id": 6, "zone": 1, "name": "Bambirini", "minecraftName": "Bambirinii", "streamName": "bambirini", "aliases": ["Bambirini", "bambirini", "bambirini1", "bambiriniii"]},
+  {"id": 7, "zone": 1, "name": "the_bori__", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
+  {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
+  {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl", "aliases": ["papikayl_", "papikayll"]},
+  {"id": 10, "zone": 1, "name": "matcrash15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]}, // falta nombre de Minecraft
+  {"id": 11, "zone": 1, "name": "frank_gamer.20", "streamPlatform": "kick", "streamName": "frank-gamer19", "aliases": ["frank-gamer19", "frank_gamer.20"]}, // falta nombre de Minecraft
+  {"id": 12, "zone": 1, "name": "sompra.ez", "streamName": "elsompra", "aliases": ["elsompra", "sompra.ez", "sompraez"]}, // falta nombre de Minecraft
+  {"id": 13, "zone": 1, "name": "litrphof", "aliases": ["litrph", "litrphof", "litrphtwitch"]}, // falta nombre de Minecraft
+  {"id": 14, "zone": 1, "name": "svkotto", "streamName": "svkottoo", "aliases": ["svkotto", "svkottoo"]}, // falta nombre de Minecraft
+  {"id": 15, "zone": 1, "name": "Ivaneofi", "minecraftName": "ivaneofi", "streamName": "ivaneofi", "aliases": ["Ivaneofi"]},
+  {"id": 16, "zone": 1, "name": "luisdjg_", "streamName": "luisdjg_", "aliases": ["luisdjg_"]}, // falta nombre de Minecraft
+  {"id": 17, "zone": 1, "name": "zitrocol", "minecraftName": "zitrocol", "streamName": "zitrocol", "aliases": ["ZitroSSJ", "zitro.clips"]},
+  {"id": 18, "zone": 1, "name": "elshark__", "streamPlatform": "kick", "streamName": "elshark", "aliases": ["elshark", "elshark__"]}, // falta nombre de Minecraft
+  // ---- Zona 2 · Media ----
+  {"id": 19, "zone": 2, "name": "valenpeach", "streamName": "valenpeach", "aliases": ["valenpeach"]}, // falta nombre de Minecraft
+  {"id": 20, "zone": 2, "name": "keri_tv", "minecraftName": "xKERI_TVx", "streamName": "keri_tv", "aliases": ["keri_tv"]},
+  {"id": 21, "zone": 2, "name": "_el_koshi", "streamName": "el_koyi", "aliases": ["_el_koshi", "el_koyi", "thekoyi"]}, // falta nombre de Minecraft
+  {"id": 22, "zone": 2, "name": "simonardila", "minecraftName": "Simonardila", "streamName": "simonardila", "aliases": ["simonardila"]},
+  {"id": 23, "zone": 2, "name": "lgalea_", "streamName": "l_galea", "aliases": ["l-galea", "l_galea", "lgalea_"]}, // falta nombre de Minecraft
+  {"id": 24, "zone": 2, "name": "photis._", "minecraftName": "TTVPhotis", "streamName": "phootis", "aliases": ["phootis", "photis._"]},
+  {"id": 25, "zone": 2, "name": "fayber_7", "minecraftName": "Fayber_7", "streamPlatform": "kick", "streamName": "fateplay", "aliases": ["atePlay", "fateplay", "fayber_7"]},
+  {"id": 26, "zone": 2, "name": "carlogato_", "minecraftName": "carlogato", "streamPlatform": "kick", "streamName": "CarloGato", "aliases": ["CarloGato", "CarloGato_", "carlogato_"]},
+  {"id": 27, "zone": 2, "name": "kelosg7", "minecraftName": "kelosg7", "streamName": "kelosg7", "aliases": []},
+  {"id": 28, "zone": 2, "name": "MilzyVT", "minecraftName": "MilzyVT", "streamName": "milzyvt", "aliases": ["milzyvt", "milzyvtuber"]},
+  {"id": 29, "zone": 2, "name": "nicole_pumm", "streamName": "nicole_pumm", "aliases": ["nicole_pumm"]}, // falta nombre de Minecraft
+  {"id": 30, "zone": 2, "name": "sandia.enjoyer", "minecraftName": "saaandia", "streamName": "sandia_enjoyer", "aliases": ["sandia.enjoyer", "sandia_enjoyer"]},
+  {"id": 31, "zone": 2, "name": "luna_xfs04", "aliases": ["luna_xfs04"]}, // falta nombre de Minecraft
+  {"id": 32, "zone": 2, "name": "grena__rd", "aliases": ["grena__rd"]}, // falta nombre de Minecraft
+  {"id": 33, "zone": 2, "name": "mrgolden.20", "streamName": "mrgolden20", "aliases": ["mrgolden.20", "mrgolden20"]}, // falta nombre de Minecraft
+  {"id": 34, "zone": 2, "name": "barbiediosa9", "streamName": "barbiediosa", "aliases": ["barbiediosa", "barbiediosa9"]}, // falta nombre de Minecraft
+  {"id": 35, "zone": 2, "name": "lapecosagg", "streamName": "lapecosagg", "aliases": ["lapecosagg"]}, // falta nombre de Minecraft
+  {"id": 36, "zone": 2, "name": "sutd33", "minecraftName": "sutd33", "streamName": "sutd33", "aliases": []},
+  // ---- Zona 3 · Pobre ----
+  {"id": 37, "zone": 3, "name": "SrDadaTV", "aliases": ["SrDadaTV"]}, // falta nombre de Minecraft
+  {"id": 38, "zone": 3, "name": "valdrocck", "streamName": "valdrocck", "aliases": ["valdrocck", "valdrocckofic"]}, // falta nombre de Minecraft
+  {"id": 39, "zone": 3, "name": "josueee_ry", "aliases": ["josueee_ry"]}, // falta nombre de Minecraft
+  {"id": 40, "zone": 3, "name": "javiamf", "streamName": "javiamf", "aliases": ["javiamf"]}, // falta nombre de Minecraft
+  {"id": 41, "zone": 3, "name": "lara.daniel___", "streamName": "d4ni_jr", "aliases": ["d4ni_jr", "lara.daniel___"]}, // falta nombre de Minecraft
+  {"id": 42, "zone": 3, "name": "Shustine", "minecraftName": "Shustineuwu", "streamName": "shustineuwu", "aliases": ["Shustine", "shustineuwu"]},
+  {"id": 43, "zone": 3, "name": "ishadownplay", "minecraftName": "iShadownplay", "streamName": "ishadownplay", "aliases": ["ishadownplay"]},
+  {"id": 44, "zone": 3, "name": "ouroflamel", "streamName": "ouroflamel", "aliases": ["ouroflamel"]}, // falta nombre de Minecraft
+  {"id": 45, "zone": 3, "name": "copitocosplay", "streamName": "CopitoSan", "aliases": ["CopitoSan", "copitocosplay"]}, // falta nombre de Minecraft
+  {"id": 46, "zone": 3, "name": "mishellgomeez", "minecraftName": "MishellGomez", "streamName": "mishellgomez", "aliases": ["Mishell", "mishellgomeez", "mishellgomez"]},
+  {"id": 47, "zone": 3, "name": "malgwastaken", "minecraftName": "Mal_G", "streamName": "mal_g", "aliases": ["mal_g", "malgwastaken"]},
+  {"id": 48, "zone": 3, "name": "ekco01", "minecraftName": "Ekco01", "streamName": "ekco_01", "aliases": ["ekco01", "ekco_01"]},
+  {"id": 49, "zone": 3, "name": "Abdara", "minecraftName": "abdara", "streamName": "abdara12", "aliases": ["Abdara", "abdara.12", "abdara12"]},
+  {"id": 50, "zone": 3, "name": "fefoneitor6", "minecraftName": "fefoneitor", "streamName": "fefoneitor", "aliases": ["fefoneitor6"]},
+  {"id": 51, "zone": 3, "name": "Rouzbel", "minecraftName": "Rouzbel", "streamName": "Rouzbel1", "aliases": ["Rouzbel1", "rouzbel1"]},
+  {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
+  {"id": 53, "zone": 3, "name": "electroinsanity", "minecraftName": "Electrolnsanity", "streamName": "electroinsanity", "aliases": ["electroinsanity"]},
+  {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi_", "aliases": ["litdeivi", "litdeivi_"]},
 ];
 
-const adminTokenKey = "squid-admin-authenticated";
-const storageKey = "squid-player-statuses";
-const adminPasswordValue = "squid-admin";
-const pathName = window.location.pathname.replace(/\/+$/, "");
-const isAdminPage = pathName.endsWith("/admin")
-  || pathName.endsWith("/admin.html")
-  || new URLSearchParams(window.location.search).has("admin")
-  || window.location.hash === "#admin";
-let isAdminAuthenticated = localStorage.getItem(adminTokenKey) === "1";
-const staticDeadPlayers = Array.isArray(window.PAELLA_STATIC_DEAD_PLAYERS)
-  ? window.PAELLA_STATIC_DEAD_PLAYERS
-  : ["thedalex", "vaalerinavzz", "vani_stunt18"];
-const forcedLivePlayers = Array.isArray(window.PAELLA_FORCE_LIVE_PLAYERS)
-  ? window.PAELLA_FORCE_LIVE_PLAYERS
-  : [];
-const players = creators.map((creator) => ({
-  ...creator,
-  streamPlatform: creator.streamPlatform || "twitch",
-  streamName: creator.streamName || creator.twitchName || makeTwitchSlug(creator.name),
-  status: isStaticDeadPlayer(creator) ? "dead" : "alive",
-  palette: makePalette(creator.name, creator.id)
-}));
-
-// Dia 1 empezo el 21 de mayo de 2026 a las 8:00 p. m. Colombia.
-// Dia 2 empieza el 22 de mayo de 2026 a las 8:00 p. m. Colombia / 7:00 p. m. centro de Mexico.
-const eventStartDateUtc = Date.UTC(2026, 4, 22, 1, 0, 0);
-const eventLengthDays = 6;
-const eventDayDurationMs = 24 * 60 * 60 * 1000;
-const twitchCheckInterval = 5 * 60 * 1000;
-const streamStates = new Map(players.map((player) => [player.id, { status: "checking", label: "Revisando" }]));
-
-const grid = document.querySelector("#players");
-const template = document.querySelector("#player-card-template");
-const searchInput = document.querySelector("#search");
-const filterButtons = [...document.querySelectorAll(".filter")];
-const eventDay = document.querySelector("#event-day");
-const eventDayBadge = document.querySelector("#event-day-badge");
-const liveCount = document.querySelector("#live-count");
-const liveBadge = document.querySelector("#live-badge");
-const aliveCount = document.querySelector("#alive-count");
-const deadCount = document.querySelector("#dead-count");
-const totalCount = document.querySelector("#total-count");
-const totalBadge = document.querySelector("#total-badge");
-const aliveProgress = document.querySelector("#alive-progress");
-const adminState = document.querySelector("#admin-state");
-const adminLoginForm = document.querySelector("#admin-login-form");
-const adminPassword = document.querySelector("#admin-password");
-const adminLogout = document.querySelector("#admin-logout");
-const adminMessage = document.querySelector("#admin-message");
-
-let activeFilter = "all";
-
-document.body.classList.toggle("admin-mode", isAdminPage);
-document.body.classList.toggle("public-mode", !isAdminPage);
-document.body.classList.toggle("admin-locked", isAdminPage && !isAdminAuthenticated);
-document.body.classList.toggle("admin-authenticated", isAdminPage && isAdminAuthenticated);
-
+// ---------- Utilidades heredadas del tracker original ----------
 function makeTwitchSlug(name) {
   return name
     .normalize("NFD")
@@ -130,25 +71,20 @@ function makeTwitchSlug(name) {
     .replace(/[^a-z0-9_]/g, "");
 }
 
-function normalizeStaticPlayerKey(value) {
-  return String(value).trim().toLowerCase();
+function streamUrl(player) {
+  if (player.streamPlatform === "kick") return `https://kick.com/${player.streamName}`;
+  if (player.streamPlatform === "tiktok") return `https://www.tiktok.com/@${player.streamName}`;
+  return `https://www.twitch.tv/${player.streamName}`;
 }
 
-function isStaticDeadPlayer(creator) {
-  const keys = [
-    creator.id,
-    creator.name,
-    creator.minecraftName,
-    creator.twitchName,
-    creator.streamName
-  ].filter((value) => value !== undefined && value !== null);
+function streamPlatformLabel(player) {
+  if (player.streamPlatform === "kick") return "Kick";
+  if (player.streamPlatform === "tiktok") return "TikTok";
+  return "Twitch";
+}
 
-  return staticDeadPlayers.some((deadPlayer) => {
-    if (typeof deadPlayer === "number") return creator.id === deadPlayer;
-
-    const normalizedDeadPlayer = normalizeStaticPlayerKey(deadPlayer);
-    return keys.some((key) => normalizeStaticPlayerKey(key) === normalizedDeadPlayer);
-  });
+function normalizeStaticPlayerKey(value) {
+  return String(value).trim().toLowerCase();
 }
 
 function matchesStaticPlayer(player, values) {
@@ -166,43 +102,6 @@ function matchesStaticPlayer(player, values) {
     const normalizedValue = normalizeStaticPlayerKey(value);
     return keys.some((key) => normalizeStaticPlayerKey(key) === normalizedValue);
   });
-}
-
-function streamUrl(player) {
-  if (player.streamPlatform === "kick") return `https://kick.com/${player.streamName}`;
-  if (player.streamPlatform === "tiktok") return `https://www.tiktok.com/@${player.streamName}`;
-  return `https://www.twitch.tv/${player.streamName}`;
-}
-
-function streamPlatformLabel(player) {
-  if (player.streamPlatform === "kick") return "Kick";
-  if (player.streamPlatform === "tiktok") return "TikTok";
-  return "Twitch";
-}
-
-function getEventDay(now = new Date()) {
-  const daysSinceStart = Math.floor((now.getTime() - eventStartDateUtc) / eventDayDurationMs);
-
-  if (daysSinceStart < 0) return 1;
-  return Math.min(eventLengthDays, daysSinceStart + 1);
-}
-
-function updateEventDay() {
-  const day = getEventDay();
-  eventDay.textContent = day;
-  eventDayBadge.textContent = day;
-}
-
-function scheduleEventDayUpdate() {
-  const now = new Date();
-  const nextDayIndex = Math.max(1, Math.floor((now.getTime() - eventStartDateUtc) / eventDayDurationMs) + 1);
-  const nextChange = eventStartDateUtc + (nextDayIndex * eventDayDurationMs) + 2000;
-  const delay = Math.max(1000, nextChange - now.getTime());
-
-  window.setTimeout(() => {
-    updateEventDay();
-    scheduleEventDayUpdate();
-  }, delay);
 }
 
 function makePalette(name, id) {
@@ -354,113 +253,6 @@ function renderSkinTexture(avatar, player) {
 
   skinHead.append(base, overlay);
   avatar.append(skinHead);
-}
-
-function setAdminMessage(message, tone = "neutral") {
-  if (!adminMessage) return;
-  adminMessage.textContent = message;
-  adminMessage.dataset.tone = tone;
-}
-
-function updateAdminUi() {
-  if (!isAdminPage) return;
-
-  document.body.classList.toggle("admin-authenticated", isAdminAuthenticated);
-  document.body.classList.toggle("admin-locked", !isAdminAuthenticated);
-  adminState.textContent = isAdminAuthenticated ? "Sesion admin" : "Solo lectura";
-
-  if (isAdminAuthenticated) {
-    setAdminMessage("Puedes cambiar quienes aparecen con vida o eliminados.", "success");
-  } else {
-    setAdminMessage("Entra con la clave admin para editar estados.", "neutral");
-  }
-}
-
-function applyStatusMap(statuses = {}) {
-  let changed = false;
-
-  players.forEach((player) => {
-    const status = statuses[String(player.id)];
-    if (!["alive", "dead"].includes(status) || player.status === status) return;
-    player.status = status;
-    changed = true;
-  });
-
-  return changed;
-}
-
-function readStoredStatuses() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey) || "{}");
-  } catch (error) {
-    return {};
-  }
-}
-
-function saveStatuses() {
-  const statusMap = Object.fromEntries(players.map((player) => [player.id, player.status]));
-  localStorage.setItem(storageKey, JSON.stringify(statusMap));
-}
-
-function loadStatuses() {
-  if (!isAdminPage) return;
-  if (applyStatusMap(readStoredStatuses())) render();
-}
-
-function updatePlayerStatus(player, status) {
-  player.status = status;
-  saveStatuses();
-  render();
-  setAdminMessage(`${player.name} ahora aparece como ${status === "alive" ? "vivo" : "muerto"}.`, "success");
-}
-
-function handleAdminLogin(event) {
-  event.preventDefault();
-  const password = adminPassword.value.trim();
-
-  if (!password) {
-    setAdminMessage("Escribe la clave admin.", "error");
-    return;
-  }
-
-  if (password !== adminPasswordValue) {
-    isAdminAuthenticated = false;
-    localStorage.removeItem(adminTokenKey);
-    updateAdminUi();
-    render();
-    setAdminMessage("Clave incorrecta.", "error");
-    return;
-  }
-
-  isAdminAuthenticated = true;
-  localStorage.setItem(adminTokenKey, "1");
-  adminPassword.value = "";
-  updateAdminUi();
-  render();
-}
-
-function handleAdminLogout() {
-  isAdminAuthenticated = false;
-  localStorage.removeItem(adminTokenKey);
-  updateAdminUi();
-  render();
-}
-
-function updateLiveStats() {
-  const live = [...streamStates.values()].filter((state) => state.status === "live").length;
-  liveCount.textContent = live;
-  liveBadge.textContent = live;
-}
-
-function updateStats() {
-  const alive = players.filter((player) => player.status === "alive").length;
-  const dead = players.length - alive;
-  aliveCount.textContent = alive;
-  deadCount.textContent = dead;
-  totalCount.textContent = players.length;
-  totalBadge.textContent = players.length;
-  aliveProgress.style.width = `${(alive / players.length) * 100}%`;
-  updateLiveStats();
 }
 
 async function fetchText(url, options = {}) {
@@ -650,88 +442,649 @@ async function fetchStreamStatus(player) {
   return fetchTwitchStatus(player);
 }
 
-async function refreshStreamStatuses() {
-  await Promise.all(players.map(async (player) => {
-    const result = await fetchStreamStatus(player);
-    const previous = streamStates.get(player.id);
+// ===================== Paella Nation In Time: núcleo =====================
 
-    if (!result) {
-      streamStates.set(player.id, previous?.status === "live"
-        ? previous
-        : { status: "offline", label: "Offline" });
-      return;
+const config = {
+  endpoint: "/api/time",
+  pollMs: 5000,
+  dangerSeconds: 3600,
+  tickOffline: false,
+  ...(window.PAELLA_TIME_CONFIG || {})
+};
+const urlParams = new URLSearchParams(window.location.search);
+const isDemo = urlParams.has("demo");
+const streamCheckInterval = 5 * 60 * 1000;
+
+const players = creators.map((creator) => ({
+  ...creator,
+  name: String(creator.name).trim(),
+  minecraftName: creator.minecraftName || String(creator.name).replace(/[^A-Za-z0-9_]/g, ""),
+  aliases: creator.aliases || [],
+  streamPlatform: creator.streamPlatform || "twitch",
+  streamName: String(creator.streamName || "").trim(),
+  palette: makePalette(creator.name, creator.id),
+  // Estado de tiempo (lo rellena el mod)
+  baseSeconds: null,   // segundos que dijo el mod en la última lectura
+  syncedAt: 0,         // performance.now() de esa lectura
+  online: null,        // true/false si el mod lo informa
+  forcedDead: false,   // el mod lo marca eliminado aunque tenga tiempo
+  drainRate: 1,        // velocidad a la que baja su reloj (el mod puede acelerarla)
+  zone: creator.zone || null
+}));
+const streamStates = new Map(players.map((player) => [player.id, { status: "checking", label: "…" }]));
+
+const grid = document.querySelector("#players");
+const template = document.querySelector("#player-card-template");
+const searchInput = document.querySelector("#search");
+const sortSelect = document.querySelector("#sort");
+const filterButtons = [...document.querySelectorAll(".filter")];
+const el = (id) => document.getElementById(id);
+
+let activeFilter = "all";
+let activeZone = "all";
+let clockPaused = false;
+let modDay = null; // día activo que informa el mod
+let lastSuccessAt = 0;
+let lastError = "";
+const cardRefs = new Map(); // id -> { node, time, pill, delta }
+
+// ---------- Tiempo ----------
+
+function currentSeconds(player) {
+  if (player.baseSeconds === null) return null;
+  const ticking = !clockPaused && !player.forcedDead && (player.online !== false || config.tickOffline);
+  if (!ticking) return Math.max(0, player.baseSeconds);
+  const elapsed = ((performance.now() - player.syncedAt) / 1000) * player.drainRate;
+  return Math.max(0, player.baseSeconds - elapsed);
+}
+
+function playerState(player) {
+  const seconds = currentSeconds(player);
+  if (seconds === null) return "unknown";
+  if (player.forcedDead || seconds <= 0) return "dead";
+  if (seconds < config.dangerSeconds) return "danger";
+  return "alive";
+}
+
+function formatTime(seconds) {
+  if (seconds === null) return "--:--:--:--";
+  const total = Math.floor(seconds);
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  return [days, hours, minutes, secs].map((part) => String(part).padStart(2, "0")).join(":");
+}
+
+// Pinta un reloj y deja detrás los "8" apagados, como un display de segmentos.
+function setClock(element, seconds) {
+  if (!element) return;
+  const text = formatTime(seconds);
+  if (element.textContent !== text) {
+    element.textContent = text;
+    element.dataset.ghost = text.replace(/[0-9-]/g, "8");
+  }
+}
+
+function formatDelta(seconds) {
+  const abs = Math.abs(Math.round(seconds));
+  const h = Math.floor(abs / 3600);
+  const m = Math.floor((abs % 3600) / 60);
+  const s = abs % 60;
+  const body = h ? `${h}h ${String(m).padStart(2, "0")}m` : m ? `${m}m ${String(s).padStart(2, "0")}s` : `${s}s`;
+  return `${seconds >= 0 ? "+" : "−"}${body}`;
+}
+
+// ---------- Lectura de datos del mod ----------
+// Acepta varios formatos para adaptarse a lo que devuelva el mod:
+//   [ { name, uuid, seconds, online } ]
+//   { players: [...] }  /  { data: [...] }
+//   { "NombreMC": 3600, ... }  /  { "NombreMC": { seconds: 3600, online: true } }
+// Campos de tiempo reconocidos: seconds, secondsLeft, timeLeft, time, tiempo, remaining
+//   (en segundos), ms / millis / timeMs / remainingMs (milisegundos), ticks (1/20 s)
+//   o un texto "DD:HH:MM:SS" / "HH:MM:SS".
+
+function extractEntries(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (!payload || typeof payload !== "object") return [];
+  for (const key of ["players", "data", "jugadores", "entries", "results"]) {
+    if (Array.isArray(payload[key])) return payload[key];
+    if (payload[key] && typeof payload[key] === "object") return extractEntries(payload[key]);
+  }
+  return Object.entries(payload).map(([name, value]) => (
+    value && typeof value === "object" ? { name, ...value } : { name, seconds: value }
+  ));
+}
+
+function parseClockText(text) {
+  const parts = String(text).trim().split(":").map(Number);
+  if (!parts.length || parts.some(Number.isNaN)) return null;
+  return parts.reduce((total, part, index) => {
+    const fromEnd = parts.length - 1 - index;
+    const factor = [1, 60, 3600, 86400][fromEnd] || 0;
+    return total + part * factor;
+  }, 0);
+}
+
+function readSeconds(entry) {
+  const pick = (...keys) => keys.map((key) => entry[key]).find((value) => value !== undefined && value !== null);
+  const secondsValue = pick("seconds", "secondsLeft", "seconds_left", "timeLeft", "time_left", "time", "tiempo", "remaining", "balance");
+  if (typeof secondsValue === "number") return secondsValue;
+  if (typeof secondsValue === "string") return /:/.test(secondsValue) ? parseClockText(secondsValue) : Number(secondsValue);
+  const msValue = pick("ms", "millis", "timeMs", "time_ms", "remainingMs", "remaining_ms");
+  if (msValue !== undefined) return Number(msValue) / 1000;
+  const ticks = pick("ticks", "timeTicks");
+  if (ticks !== undefined) return Number(ticks) / 20;
+  return null;
+}
+
+const normalizeKey = (value) => String(value ?? "").trim().toLowerCase().replace(/-/g, "");
+
+function findPlayer(entry) {
+  const uuid = normalizeKey(entry.uuid || entry.id_mc || entry.minecraftUuid);
+  const names = [entry.name, entry.username, entry.player, entry.minecraftName, entry.nick, entry.playerName]
+    .filter(Boolean).map(normalizeKey);
+
+  return players.find((player) => (uuid && normalizeKey(player.minecraftUuid) === uuid)
+    || names.some((name) => [player.minecraftName, player.name, player.streamName, ...(player.aliases || [])]
+      .map(normalizeKey).includes(name)));
+}
+
+function addUnknownPlayer(entry) {
+  const name = String(entry.name || entry.username || entry.player || entry.minecraftName || "").trim();
+  if (!name) return null;
+  const id = Math.max(0, ...players.map((player) => player.id)) + 1;
+  const player = {
+    id,
+    name,
+    minecraftName: name,
+    minecraftUuid: entry.uuid ? normalizeKey(entry.uuid) : undefined,
+    streamPlatform: "none",
+    streamName: "",
+    palette: makePalette(name, id),
+    baseSeconds: null,
+    syncedAt: 0,
+    online: null,
+    forcedDead: false,
+    drainRate: 1,
+    zone: null
+  };
+  players.push(player);
+  streamStates.set(id, { status: "none", label: "" });
+  return player;
+}
+
+function applyModPayload(payload, ageMs = 0) {
+  const now = performance.now();
+  let rosterChanged = false;
+
+  const wasPaused = clockPaused;
+  // Antes de cambiar la pausa, se fija lo que ya bajó cada reloj.
+  const nextPaused = Boolean(payload && !Array.isArray(payload) && payload.paused);
+  if (nextPaused !== clockPaused) {
+    players.forEach((player) => {
+      const shown = currentSeconds(player);
+      if (shown !== null) { player.baseSeconds = shown; player.syncedAt = now; }
+    });
+    clockPaused = nextPaused;
+  }
+
+  const reportedDay = Number(payload && !Array.isArray(payload) ? payload.day : NaN);
+  if (Number.isInteger(reportedDay) && reportedDay > 0) modDay = reportedDay;
+
+  extractEntries(payload).forEach((entry) => {
+    if (entry.unlimited) return; // staff / operadores
+    const seconds = readSeconds(entry);
+    if (seconds === null || Number.isNaN(seconds)) return;
+
+    let player = findPlayer(entry);
+    if (!player) {
+      player = addUnknownPlayer(entry);
+      if (!player) return;
+      rosterChanged = true;
     }
 
-    streamStates.set(player.id, result.isLive
-      ? { status: "live", label: "En vivo", title: result.title, viewerCount: result.viewerCount }
-      : { status: "offline", label: "Offline" });
-  }));
+    const shown = currentSeconds(player);
+    const wasState = playerState(player);
+    player.baseSeconds = Math.max(0, seconds);
+    player.syncedAt = now - Math.min(ageMs, 60000);
+    const online = entry.online ?? entry.connected ?? entry.isOnline ?? entry.conectado;
+    player.online = online === undefined ? null : Boolean(online);
+    player.forcedDead = Boolean(entry.dead ?? entry.eliminated ?? entry.muerto ?? false);
+    const rate = Number(entry.drain_rate ?? entry.drainRate ?? 1);
+    player.drainRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+    const zone = zoneFromClass(entry.class ?? entry.socialClass ?? entry.zone);
+    if (zone && zone !== player.zone) { player.zone = zone; rosterChanged = true; }
 
-  render();
+    // Saltos de tiempo (pagos, robos, premios): se muestra el cambio en la tarjeta.
+    const updated = currentSeconds(player);
+    if (shown !== null && updated !== null && Math.abs(updated - shown) >= 3) {
+      flashDelta(player, updated - shown);
+    }
+    if (wasState !== playerState(player)) rosterChanged = true;
+  });
+
+  return rosterChanged || wasPaused !== clockPaused;
+}
+
+// Clases del mod (config/pit/social_classes.json) -> zonas de la web.
+const zoneByClass = { alta: 1, rica: 1, ricos: 1, "1": 1, media: 2, "2": 2, baja: 3, pobre: 3, pobres: 3, "3": 3 };
+function zoneFromClass(value) {
+  if (value === undefined || value === null) return null;
+  return zoneByClass[String(value).trim().toLowerCase()] || null;
+}
+
+const zones = {
+  1: { label: "Zona 1 · Ricos", short: "Ricos" },
+  2: { label: "Zona 2 · Media", short: "Media" },
+  3: { label: "Zona 3 · Pobre", short: "Pobre" }
+};
+
+async function fetchModData() {
+  if (isDemo) return { payload: demoPayload(), ageMs: 0 };
+  const separator = config.endpoint.includes("?") ? "&" : "?";
+  const response = await fetch(`${config.endpoint}${separator}t=${Date.now()}`, {
+    cache: "no-store",
+    headers: { Accept: "application/json" }
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const ageMs = Number(response.headers.get("X-Mod-Age-Ms"));
+  return { payload: await response.json(), ageMs: Number.isFinite(ageMs) ? ageMs : 0 };
+}
+
+async function pollMod() {
+  try {
+    const { payload, ageMs } = await fetchModData();
+    // lastSuccessAt = momento en que el mod generó los datos (no cuando la web los pidió).
+    lastSuccessAt = Date.now() - ageMs;
+    lastError = "";
+    const changed = applyModPayload(payload, ageMs);
+    if (changed || !cardRefs.size) render(); else renderOrderIfSorted();
+  } catch (error) {
+    lastError = error.message || "error";
+  }
+  updateFeedStatus();
+}
+
+// ---------- Modo demo (?demo): simula el mod ----------
+
+let demoState = null;
+function demoPayload() {
+  if (!demoState) {
+    demoState = players.map((player, index) => {
+      const roll = (player.id * 7919) % 100;
+      const seconds = roll < 15 ? 0 : roll < 30 ? 600 + roll * 90 : 3600 * (2 + (roll % 70));
+      return { name: player.minecraftName, seconds, online: index % 3 !== 0, dead: false, class: ["alta", "media", "baja"][(player.zone || 1) - 1] };
+    });
+  }
+  // El reloj de los conectados baja; de vez en cuando alguien paga o cobra tiempo.
+  demoState.forEach((entry) => {
+    if (entry.seconds > 0 && entry.online) entry.seconds = Math.max(0, entry.seconds - config.pollMs / 1000);
+  });
+  const alive = demoState.filter((entry) => entry.seconds > 0);
+  if (alive.length > 1 && Math.random() < 0.7) {
+    const from = alive[Math.floor(Math.random() * alive.length)];
+    const to = alive[Math.floor(Math.random() * alive.length)];
+    const amount = Math.min(from.seconds, [300, 900, 1800, 3600][Math.floor(Math.random() * 4)]);
+    if (from !== to) { from.seconds -= amount; to.seconds += amount; }
+  }
+  if (Math.random() < 0.2) {
+    const entry = demoState[Math.floor(Math.random() * demoState.length)];
+    entry.online = !entry.online;
+  }
+  return { paused: urlParams.has("pausa"), day: 1, players: demoState.map((entry) => ({ ...entry })) };
+}
+
+// ---------- UI ----------
+
+function updateFeedStatus() {
+  const box = el("feed-status");
+  const text = el("feed-text");
+  if (isDemo) {
+    box.dataset.state = "demo";
+    text.textContent = "Modo demo · datos simulados";
+    return;
+  }
+  if (!lastSuccessAt) {
+    box.dataset.state = lastError ? "error" : "connecting";
+    text.textContent = lastError
+      ? `Sin conexión con el servidor (${lastError}). Reintentando…`
+      : "Conectando con el servidor…";
+    return;
+  }
+  const ago = Math.round((Date.now() - lastSuccessAt) / 1000);
+  const stale = ago * 1000 > Math.max(config.pollMs * 3, 20000);
+  box.dataset.state = stale ? "error" : clockPaused ? "demo" : "ok";
+  text.textContent = clockPaused && !stale
+    ? `Tiempo pausado por la organización · actualizado hace ${ago}s`
+    : stale
+    ? `Datos sin actualizar hace ${ago}s · los relojes pueden no ser exactos`
+    : `En directo desde el servidor · hace ${ago}s`;
+}
+
+function flashDelta(player, change) {
+  pushTicker(player, change);
+  const refs = cardRefs.get(player.id);
+  if (!refs) return;
+  refs.delta.textContent = formatDelta(change);
+  refs.delta.className = `delta show ${change >= 0 ? "up" : "down"}`;
+  clearTimeout(refs.deltaTimer);
+  refs.deltaTimer = setTimeout(() => refs.delta.classList.remove("show"), 4000);
+  refs.node.classList.remove("flash-up", "flash-down");
+  void refs.node.offsetWidth;
+  refs.node.classList.add(change >= 0 ? "flash-up" : "flash-down");
+}
+
+function sortPlayers(list) {
+  const mode = sortSelect.value;
+  if (mode === "id") return list.sort((a, b) => a.id - b.id);
+  const value = (player) => currentSeconds(player) ?? -1;
+  return list.sort((a, b) => (mode === "time-asc" ? value(a) - value(b) : value(b) - value(a)) || a.id - b.id);
+}
+
+function visiblePlayers() {
+  const query = searchInput.value.trim().toLowerCase();
+  return sortPlayers(players.filter((player) => {
+    const matchesQuery = !query
+      || player.name.toLowerCase().includes(query)
+      || String(player.minecraftName).toLowerCase().includes(query)
+      || player.streamName.toLowerCase().includes(query)
+      || String(player.id) === query.replace("#", "");
+    const state = playerState(player);
+    const matchesFilter = activeFilter === "all"
+      || (activeFilter === "alive" && (state === "alive" || state === "danger"))
+      || activeFilter === state;
+    const matchesZone = activeZone === "all" || String(player.zone) === activeZone;
+    return matchesQuery && matchesFilter && matchesZone;
+  }));
+}
+
+function buildCard(player) {
+  const node = template.content.firstElementChild.cloneNode(true);
+  const stream = node.querySelector(".stream-status");
+  node.querySelector(".player-number").textContent = `#${String(player.id).padStart(3, "0")}`;
+  const zoneTag = node.querySelector(".zone-tag");
+  if (player.zone && zones[player.zone]) {
+    zoneTag.textContent = zones[player.zone].short;
+    zoneTag.dataset.zone = player.zone;
+  } else {
+    zoneTag.remove();
+  }
+  node.querySelector("h3").textContent = player.name;
+  node.dataset.zone = player.zone || "";
+  node.querySelector(".mc-name").textContent = player.minecraftName;
+
+  if (player.streamName) {
+    stream.href = streamUrl(player);
+  } else {
+    stream.remove();
+  }
+  renderMinecraftHead(node.querySelector(".avatar"), player);
+
+  const refs = {
+    node,
+    stream: player.streamName ? stream : null,
+    time: node.querySelector(".player-time"),
+    pill: node.querySelector(".state-pill"),
+    delta: node.querySelector(".delta")
+  };
+  cardRefs.set(player.id, refs);
+  updateCard(player);
+  updateStreamBadge(player);
+  return node;
+}
+
+const stateLabels = { alive: "Con tiempo", danger: "En peligro", dead: "Sin tiempo", unknown: "Sin datos" };
+
+function updateCard(player) {
+  const refs = cardRefs.get(player.id);
+  if (!refs) return;
+  const state = playerState(player);
+  setClock(refs.time, currentSeconds(player));
+  refs.node.classList.toggle("is-dead", state === "dead");
+  refs.node.classList.toggle("is-danger", state === "danger");
+  refs.node.classList.toggle("is-unknown", state === "unknown");
+  const label = state === "dead" || state === "unknown" || player.online === null
+    ? stateLabels[state]
+    : `${stateLabels[state]} · ${player.online ? "online" : "offline"}`;
+  if (refs.pill.textContent !== label) refs.pill.textContent = label;
+  refs.pill.dataset.online = String(player.online !== false);
+}
+
+function updateStreamBadge(player) {
+  const refs = cardRefs.get(player.id);
+  if (!refs?.stream) return;
+  const state = streamStates.get(player.id) || { status: "checking", label: "…" };
+  refs.stream.dataset.stream = state.status;
+  refs.stream.textContent = state.status === "live" ? "En vivo" : streamPlatformLabel(player);
+  refs.stream.title = state.status === "live" && state.title
+    ? `${state.title}${state.viewerCount ? ` · ${state.viewerCount} viewers` : ""}`
+    : `Abrir canal en ${streamPlatformLabel(player)}: ${player.streamName}`;
 }
 
 function render() {
-  const query = searchInput.value.trim().toLowerCase();
-  const filtered = players.filter((player) => {
-    const matchesQuery = player.name.toLowerCase().includes(query)
-      || player.minecraftName.toLowerCase().includes(query)
-      || player.streamName.toLowerCase().includes(query)
-      || String(player.id).includes(query);
-    const matchesFilter = activeFilter === "all" || player.status === activeFilter;
-    return matchesQuery && matchesFilter;
-  });
-
+  const list = visiblePlayers();
+  const existing = new Map(cardRefs);
+  cardRefs.clear();
   grid.replaceChildren();
 
-  if (!filtered.length) {
+  if (!list.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "Sin registros encontrados";
+    empty.textContent = "Ningún jugador coincide con la búsqueda";
     grid.append(empty);
-    updateStats();
-    return;
   }
 
-  filtered.forEach((player) => {
-    const node = template.content.firstElementChild.cloneNode(true);
-    const button = node.querySelector(".status-toggle");
-    const stream = node.querySelector(".stream-status");
-    const avatar = node.querySelector(".avatar");
-    const streamState = streamStates.get(player.id) || { status: "checking", label: "Revisando" };
-
-     node.classList.toggle("is-dead", player.status === "dead");
-     // Añadir clase especial para el ganador
-     if (player.name === "litdeivi") {
-       node.classList.add("winner");
-     }
-    node.querySelector(".squid-number").textContent = `# ${player.id}`;
-    node.querySelector(".squid-dorsal").textContent = String(player.id).padStart(3, "0");
-    node.querySelector("h2").textContent = player.name;
-    node.querySelector("p").textContent = player.status === "alive" ? "Con vida" : "Eliminado";
-
-    button.dataset.status = player.status;
-    button.textContent = player.status === "alive" ? "Vivo" : "Muerto";
-    button.disabled = isAdminPage && !isAdminAuthenticated;
-    button.setAttribute("aria-label", `Cambiar estado de ${player.name}`);
-    button.addEventListener("click", () => {
-      if (!isAdminPage || !isAdminAuthenticated) return;
-      updatePlayerStatus(player, player.status === "alive" ? "dead" : "alive");
-    });
-
-    stream.href = streamUrl(player);
-    stream.dataset.stream = streamState.status;
-    stream.textContent = streamState.label;
-    stream.title = streamState.status === "live" && streamState.title
-      ? `${streamState.title}${streamState.viewerCount ? ` - ${streamState.viewerCount} viewers` : ""}`
-      : `Abrir canal en ${streamPlatformLabel(player)}: ${player.streamName}`;
-
-    renderMinecraftHead(avatar, player);
-
-    grid.append(node);
+  list.forEach((player) => {
+    const old = existing.get(player.id);
+    if (old) {
+      cardRefs.set(player.id, old);
+      updateCard(player);
+      grid.append(old.node);
+    } else {
+      grid.append(buildCard(player));
+    }
   });
-
   updateStats();
 }
+
+// Reordena en cada lectura del mod (no cada segundo, para que las tarjetas no salten).
+function renderOrderIfSorted() {
+  if (sortSelect.value === "id") { updateStats(); return; }
+  render();
+}
+
+function updateStats() {
+  const states = players.map((player) => playerState(player));
+  const alive = states.filter((state) => state === "alive" || state === "danger").length;
+  el("alive-count").textContent = alive;
+  el("dead-count").textContent = states.filter((state) => state === "dead").length;
+  el("danger-count").textContent = states.filter((state) => state === "danger").length;
+  el("online-count").textContent = players.filter((player) => player.online === true).length;
+  el("live-count").textContent = [...streamStates.values()].filter((state) => state.status === "live").length;
+
+  const withTime = players.filter((player) => currentSeconds(player) !== null);
+  const total = withTime.reduce((sum, player) => sum + currentSeconds(player), 0);
+  setClock(el("total-time"), withTime.length ? total : null);
+
+  Object.keys(zones).forEach((zone) => {
+    const members = players.filter((player) => String(player.zone) === zone);
+    const zoneTime = members.reduce((sum, player) => sum + (currentSeconds(player) || 0), 0);
+    const inGame = members.filter((player) => ["alive", "danger"].includes(playerState(player))).length;
+    const timeBox = el(`zone-${zone}-time`);
+    const countBox = el(`zone-${zone}-count`);
+    setClock(timeBox, members.some((player) => currentSeconds(player) !== null) ? zoneTime : null);
+    if (countBox) countBox.textContent = `${inGame} de ${members.length} siguen en juego`;
+    const bar = el(`zone-${zone}-bar`);
+    if (bar) bar.style.width = `${members.length ? (inGame / members.length) * 100 : 0}%`;
+  });
+
+  updatePodium(withTime);
+}
+
+// ---------- Día del evento / cuenta atrás ----------
+
+const eventStartMs = config.eventStart ? Date.parse(config.eventStart) : NaN;
+
+function updateEventPhase() {
+  const box = el("event-phase");
+  if (!box) return;
+  const now = Date.now();
+  if (Number.isFinite(eventStartMs) && now < eventStartMs) {
+    box.hidden = false;
+    box.dataset.phase = "countdown";
+    box.textContent = `Empieza en ${formatTime((eventStartMs - now) / 1000)}`;
+    return;
+  }
+  const day = modDay ?? (Number.isFinite(eventStartMs) ? Math.floor((now - eventStartMs) / 86400000) + 1 : null);
+  box.hidden = day === null;
+  box.dataset.phase = "day";
+  if (day !== null) box.textContent = `Día ${day}`;
+}
+
+// ---------- Podio de los más ricos ----------
+
+let podiumKey = "";
+const podiumRefs = new Map();
+
+function updatePodium(withTime) {
+  const top = withTime
+    .filter((player) => ["alive", "danger"].includes(playerState(player)))
+    .sort((a, b) => currentSeconds(b) - currentSeconds(a))
+    .slice(0, 3);
+  const box = el("podium");
+  if (!box) return;
+  const key = top.map((player) => player.id).join(",");
+  if (key !== podiumKey || !box.childElementCount) {
+    podiumKey = key;
+    podiumRefs.clear();
+    box.replaceChildren();
+    if (!top.length) {
+      const empty = document.createElement("p");
+      empty.className = "podium-empty";
+      empty.textContent = "El podio aparece en cuanto el servidor envíe el tiempo de los jugadores.";
+      box.append(empty);
+    }
+    // Orden visual: 2.º, 1.º, 3.º
+    [top[1], top[0], top[2]].forEach((player) => {
+      if (!player) return;
+      const place = top.indexOf(player) + 1;
+      const item = document.createElement("article");
+      item.className = `podium-item place-${place}`;
+      item.dataset.zone = player.zone || "";
+      const ring = document.createElement("div");
+      ring.className = "avatar-ring";
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      ring.append(avatar);
+      renderMinecraftHead(avatar, player);
+      const name = document.createElement("h3");
+      name.textContent = player.name;
+      const zone = document.createElement("span");
+      zone.className = "zone-tag";
+      if (player.zone && zones[player.zone]) { zone.textContent = zones[player.zone].short; zone.dataset.zone = player.zone; }
+      const time = document.createElement("strong");
+      time.className = "digits";
+      const step = document.createElement("span");
+      step.className = "podium-step";
+      step.textContent = place;
+      item.append(ring, name, zone, time, step);
+      box.append(item);
+      podiumRefs.set(player.id, time);
+    });
+  }
+  top.forEach((player) => setClock(podiumRefs.get(player.id), currentSeconds(player)));
+}
+
+// ---------- Cinta de movimientos de tiempo ----------
+
+const tickerItems = [];
+function pushTicker(player, change) {
+  tickerItems.unshift({ name: player.name, change });
+  tickerItems.length = Math.min(tickerItems.length, 14);
+  const track = el("ticker");
+  if (!track) return;
+  const build = () => tickerItems.map((item) => {
+    const span = document.createElement("span");
+    span.className = `ticker-item ${item.change >= 0 ? "up" : "down"}`;
+    const who = document.createElement("b");
+    who.textContent = item.name;
+    span.append(who, ` ${formatDelta(item.change)}`);
+    return span;
+  });
+  // Se duplica la lista para que el desplazamiento sea continuo.
+  track.replaceChildren(...build(), ...build());
+  track.classList.add("is-moving");
+}
+
+// ---------- Lluvia digital de fondo ----------
+
+function startTimeRain() {
+  const canvas = el("time-rain");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const context = canvas.getContext("2d");
+  const glyphs = "0123456789:";
+  let columns = [];
+  let fontSize = 16;
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    fontSize = 16 * ratio;
+    columns = Array.from({ length: Math.ceil(canvas.width / fontSize) }, () => Math.random() * -60);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  let last = 0;
+  const draw = (now) => {
+    requestAnimationFrame(draw);
+    if (now - last < 70 || document.hidden) return;
+    last = now;
+    context.fillStyle = "rgba(3, 7, 5, 0.18)";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+    columns.forEach((y, index) => {
+      const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+      context.fillStyle = Math.random() < 0.04 ? "rgba(200, 255, 220, 0.9)" : "rgba(57, 255, 136, 0.55)";
+      context.fillText(char, index * fontSize, y * fontSize);
+      columns[index] = y * fontSize > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  };
+  requestAnimationFrame(draw);
+}
+
+function tick() {
+  updateEventPhase();
+  cardRefs.forEach((_, id) => {
+    const player = players.find((item) => item.id === id);
+    if (player) updateCard(player);
+  });
+  updateStats();
+  updateFeedStatus();
+}
+
+// ---------- Streams ----------
+
+async function refreshStreamStatuses() {
+  await Promise.all(players.filter((player) => player.streamName).map(async (player) => {
+    let result = null;
+    try { result = await fetchStreamStatus(player); } catch (error) { result = null; }
+    const previous = streamStates.get(player.id);
+    if (!result) {
+      streamStates.set(player.id, previous?.status === "live" ? previous : { status: "offline", label: "Offline" });
+    } else {
+      streamStates.set(player.id, result.isLive
+        ? { status: "live", label: "En vivo", title: result.title, viewerCount: result.viewerCount }
+        : { status: "offline", label: "Offline" });
+    }
+    updateStreamBadge(player);
+  }));
+  updateStats();
+}
+
+// ---------- Arranque ----------
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -740,18 +1093,23 @@ filterButtons.forEach((button) => {
     render();
   });
 });
-
+document.querySelectorAll(".zone-filter").forEach((button) => {
+  button.addEventListener("click", () => {
+    const isCard = button.classList.contains("zone-card");
+    activeZone = isCard && activeZone === button.dataset.zone ? "all" : button.dataset.zone;
+    document.querySelectorAll(".zone-filter").forEach((item) => item.classList.toggle("active", item.dataset.zone === activeZone));
+    render();
+    if (isCard) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
 searchInput.addEventListener("input", render);
+sortSelect.addEventListener("change", render);
 
-if (isAdminPage) {
-  adminLoginForm.addEventListener("submit", handleAdminLogin);
-  adminLogout.addEventListener("click", handleAdminLogout);
-  updateAdminUi();
-}
-
-updateEventDay();
-scheduleEventDayUpdate();
 render();
-loadStatuses();
+startTimeRain();
+updateEventPhase();
+pollMod();
+setInterval(pollMod, config.pollMs);
+setInterval(tick, 1000);
 refreshStreamStatuses();
-window.setInterval(refreshStreamStatuses, twitchCheckInterval);
+setInterval(refreshStreamStatuses, streamCheckInterval);

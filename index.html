@@ -3,194 +3,166 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Paella Games Tracker</title>
-    <link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+    <title>Paella Nation In Time · Reloj de jugadores</title>
+    <link rel="icon" href="assets/logo/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@500;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261204-v2">
   </head>
   <body>
+    <canvas id="time-rain" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
     <main class="shell">
-      <section class="panel hero-panel" aria-labelledby="page-title">
-        <div class="title-block">
-          <h1 id="page-title">Paella Games Tracker</h1>
-          <img class="official-logo" src="assets/logo/logo.png" alt="Paella Games">
-          <p class="subtitle">Registro de participantes</p>
+      <div class="topbar">
+        <span class="event-phase" id="event-phase" hidden></span>
+        <section class="feed-status" id="feed-status" data-state="connecting" aria-live="polite">
+          <span class="feed-dot" aria-hidden="true"></span>
+          <span id="feed-text">Conectando con el servidor…</span>
+        </section>
+      </div>
+
+      <header class="hero">
+        <h1 class="event-title">
+          <img class="event-logo" src="assets/logo/paella-nation-in-time.webp" width="1100" height="631" alt="Paella Nation In Time">
+        </h1>
+        <p class="tagline">El tiempo es la moneda. <b>Si llega a cero, quedas fuera.</b></p>
+
+        <div class="arm" aria-live="polite">
+          <span class="arm-label">Tiempo total en circulación</span>
+          <strong class="digits big-digits" id="total-time">00:00:00:00</strong>
+          <span class="arm-units" aria-hidden="true"><i>días</i><i>horas</i><i>min</i><i>seg</i></span>
         </div>
 
-        <div class="event-strip" aria-label="Datos del evento">
-          <div class="event-card">
-            <span class="event-icon" id="event-day-badge">1</span>
-            <div>
-              <span>Dia</span>
-              <strong id="event-day">1</strong>
-            </div>
-          </div>
-          <div class="event-card">
-            <span class="event-icon live-icon" id="live-badge">0</span>
-            <div>
-              <span>En vivo</span>
-              <strong id="live-count">0</strong>
-            </div>
-          </div>
-          <div class="event-card">
-            <span class="event-icon" id="total-badge">0</span>
-            <div>
-              <span>Creadores</span>
-              <strong id="total-count">0</strong>
-            </div>
-          </div>
+        <div class="stats" aria-label="Resumen del evento">
+          <div class="stat"><strong id="alive-count">0</strong><span>Con tiempo</span></div>
+          <div class="stat stat-warn"><strong id="danger-count">0</strong><span>En peligro</span></div>
+          <div class="stat stat-danger"><strong id="dead-count">0</strong><span>Sin tiempo</span></div>
+          <div class="stat"><strong id="online-count">0</strong><span>Conectados</span></div>
+          <div class="stat stat-live"><strong id="live-count">0</strong><span>En vivo</span></div>
         </div>
+      </header>
 
-        <div class="tracker-bar">
-          <div class="track-stat alive">
-            <span>Vivos</span>
-            <strong id="alive-count">0</strong>
-          </div>
-          <div class="track-stat dead">
-            <span>Muertos</span>
-            <strong id="dead-count">0</strong>
-          </div>
-          <div class="progress-shell" aria-hidden="true">
-            <span id="alive-progress"></span>
-          </div>
+      <section class="ticker" aria-label="Movimientos de tiempo">
+        <span class="ticker-label">Movimientos</span>
+        <div class="ticker-track"><div class="ticker-items" id="ticker"><span class="ticker-empty">Esperando movimientos de tiempo…</span></div></div>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title"><span>01</span>Los más ricos</h2>
+        <div class="podium" id="podium"></div>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title"><span>02</span>Distritos</h2>
+        <div class="zones" aria-label="Resumen por zona">
+          <button class="zone-card zone-filter" type="button" data-zone="1">
+            <span class="zone-kicker">Zona 1</span>
+            <span class="zone-name">Ricos</span>
+            <strong class="digits zone-time" id="zone-1-time">--:--:--:--</strong>
+            <span class="zone-bar"><i id="zone-1-bar"></i></span>
+            <span class="zone-count" id="zone-1-count"></span>
+          </button>
+          <button class="zone-card zone-filter" type="button" data-zone="2">
+            <span class="zone-kicker">Zona 2</span>
+            <span class="zone-name">Media</span>
+            <strong class="digits zone-time" id="zone-2-time">--:--:--:--</strong>
+            <span class="zone-bar"><i id="zone-2-bar"></i></span>
+            <span class="zone-count" id="zone-2-count"></span>
+          </button>
+          <button class="zone-card zone-filter" type="button" data-zone="3">
+            <span class="zone-kicker">Zona 3</span>
+            <span class="zone-name">Pobre</span>
+            <strong class="digits zone-time" id="zone-3-time">--:--:--:--</strong>
+            <span class="zone-bar"><i id="zone-3-bar"></i></span>
+            <span class="zone-count" id="zone-3-count"></span>
+          </button>
         </div>
       </section>
 
-      <section class="admin-panel" id="admin-panel" aria-label="Panel de administracion">
-        <div>
-          <span>Admin</span>
-          <strong id="admin-state">Solo lectura</strong>
-        </div>
-        <form id="admin-login-form">
-          <label>
-            <span>Clave</span>
-            <input id="admin-password" type="password" autocomplete="current-password" placeholder="CLAVE ADMIN">
+      <section class="block">
+        <h2 class="block-title"><span>03</span>Jugadores</h2>
+        <div class="controls" aria-label="Controles">
+          <label class="search-field">
+            <input id="search" type="search" placeholder="Buscar jugador, canal o número…" autocomplete="off">
           </label>
-          <button type="submit">Entrar</button>
-        </form>
-        <button id="admin-logout" type="button">Salir</button>
-        <p id="admin-message"></p>
-      </section>
-
-      <section class="controls" aria-label="Controles de rastreo">
-        <label class="search-field">
-          <span aria-hidden="true"></span>
-          <input id="search" type="search" placeholder="BUSCA POR NOMBRE O NUMERO..." autocomplete="off">
-        </label>
-        <div class="filter-group" role="group" aria-label="Filtrar jugadores">
-          <button class="filter active" type="button" data-filter="all">Todos</button>
-          <button class="filter" type="button" data-filter="alive">Vivos</button>
-          <button class="filter" type="button" data-filter="dead">Muertos</button>
+          <div class="segmented" role="group" aria-label="Filtrar por zona">
+            <button class="zone-filter zone-chip active" type="button" data-zone="all">Todas</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="1">Ricos</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="2">Media</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="3">Pobre</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Filtrar por estado">
+            <button class="filter active" type="button" data-filter="all">Todos</button>
+            <button class="filter" type="button" data-filter="alive">Con tiempo</button>
+            <button class="filter" type="button" data-filter="danger">En peligro</button>
+            <button class="filter" type="button" data-filter="dead">Sin tiempo</button>
+          </div>
+          <label class="sort-field">
+            <span>Orden</span>
+            <select id="sort">
+              <option value="time-desc">Más tiempo</option>
+              <option value="time-asc">Menos tiempo</option>
+              <option value="id">Número</option>
+            </select>
+          </label>
         </div>
+        <div class="grid" id="players"></div>
       </section>
-
-      <section class="grid" id="players" aria-live="polite"></section>
 
       <footer class="site-footer">
-        <div class="studio-brand" aria-label="Paella Studio">
-          <img class="studio-logo" src="assets/logo/paella-studio-logo.png" alt="Paella Studio">
-        </div>
+        <img class="studio-logo" src="assets/logo/paella-studio-logo.png" alt="Paella Studio">
         <p>Copyright &copy; Paella Studio 2026</p>
       </footer>
     </main>
 
     <template id="player-card-template">
       <article class="player-card">
-        <button class="status-toggle" type="button"></button>
-        <a class="stream-status" target="_blank" rel="noopener"></a>
-        <span class="squid-number" aria-hidden="true"></span>
-        <div class="squid-portrait">
-          <div class="squid-frame">
-            <div class="avatar" aria-hidden="true"></div>
-            <img
-              class="squid-uniform-img"
-              src="assets/player/tracksuit-torso.png"
-              alt=""
-              width="200"
-              height="60"
-              decoding="async"
-            >
-            <span class="squid-dorsal" aria-hidden="true"></span>
-          </div>
+        <span class="zone-stripe" aria-hidden="true"></span>
+        <div class="card-top">
+          <span class="player-number"></span>
+          <span class="zone-tag"></span>
+          <a class="stream-status" target="_blank" rel="noopener"></a>
         </div>
-        <h2></h2>
-        <p></p>
+        <div class="avatar-ring"><div class="avatar" aria-hidden="true"></div></div>
+        <h3></h3>
+        <p class="mc-name"></p>
+        <div class="arm-clock">
+          <strong class="digits player-time">00:00:00:00</strong>
+          <span class="clock-units" aria-hidden="true"><i>d</i><i>h</i><i>m</i><i>s</i></span>
+        </div>
+        <div class="card-foot">
+          <span class="state-pill"></span>
+          <span class="delta" aria-live="polite"></span>
+        </div>
+        <span class="dead-stamp" aria-hidden="true">Tiempo agotado</span>
       </article>
     </template>
 
     <script>
-       window.PAELLA_STATIC_DEAD_PLAYERS = [
-         "simonardila",
-         "vani_stunt18",
-         "simple_ianx",
-         "ishadownplay",
-         "ammiwangpiro",
-         "natoovr",
-         "shustineuwu",
-         "ekoo_01",
-         "rouzbel",
-         "felipancreaz",
-         "zitrocol",
-         "thedalex",
-         "deibybicho",
-         "ivanguz_23",
-         "sutd33",
-         "thefoquitasc",
-         "chinabalaslocas",
-         "darkiuns",
-         "soyvima",
-         "idkponque",
-         "fre-soil",
-         "keideota_",
-         "milzyvt",
-         "ttvmichii",
-         "lilwill7",
-         "f1r3m4n007",
-         "sregg0",
-         "mishellgomez",
-         "arekipito",
-         "carlogato",
-         "soypiini",
-         "sandia_enjoyer",
-         "sirpandebono",
-         "fayber_7",
-         "kadficaaa",
-         "6torres9",
-         "veroskky",
-         "combatlizard8",
-         "fefoneitor",
-         "elsleevz",
-         "bambirini",
-         "vaalerinavzz",
-         "mochi9706",
-         "ivaneofi",
-         "miguefly",
-         "nathalia_gr1",
-         "TitoElBambinoXD",
-         "pattysousou",
-         "dawnhasashi",
-         "tifani10p",
-         "florezfz9",
-         "mal_g",
-         "sebasconlimon",
-         "FatePlay_",
-         "myreiden17",
-         "kelosg7",
-         "Electrolnsanity",
-         "papikayl",
-         "Ale555YT",
-         "keri__tv",
-         "Gatronn",
-         "TTVPhotis",
-         "ChewiGod"
-       ];
+      // Configuración de la conexión con el mod.
+      // endpoint: URL que devuelve el tiempo de los jugadores en JSON.
+      //   - Con server.js: "/api/time" (el servidor pide los datos al mod, sin problemas de CORS).
+      //   - Sin servidor (GitHub Pages): la URL pública del mod, que debe permitir CORS.
+      // pollMs: cada cuánto se piden datos nuevos. Entre peticiones el reloj baja solo, segundo a segundo.
+      // dangerSeconds: por debajo de este tiempo el jugador se marca "En peligro".
+      // tickOffline: si es false, el reloj de un jugador desconectado no baja en pantalla.
+      // Para probar sin mod, abre la página con ?demo
+      window.PAELLA_TIME_CONFIG = {
+        endpoint: "/api/time",
+        pollMs: 5000,
+        dangerSeconds: 60 * 60,
+        tickOffline: false,
+        // Inicio del evento (hora de Colombia, UTC-5). Antes de esta hora se muestra una cuenta atrás.
+        // AJUSTA LA HORA si no empieza a las 00:00.
+        eventStart: "2026-12-04T00:00:00-05:00"
+      };
 
       window.PAELLA_FORCE_LIVE_PLAYERS = [
-        // Pon aqui canales que quieras mostrar en vivo aunque falle el chequeo automatico.
+        // Canales que quieras mostrar en vivo aunque falle el chequeo automático.
       ];
     </script>
-    <script src="script.js?v=20260522-static-dead"></script>
+    <script src="script.js?v=20261204-v2"></script>
   </body>
 </html>

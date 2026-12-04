@@ -1,0 +1,15 @@
+# Configuración para Render (https://render.com) · Blueprint
+# El mod del servidor de Minecraft envía el tiempo a https://<servicio>.onrender.com/api/time
+services:
+  - type: web
+    name: paella-in-time
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MOD_PUSH_TOKEN
+        generateValue: true   # Render genera el secreto; cópialo a push_token en config/pit/web_export.json

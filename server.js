@@ -6,10 +6,18 @@ const crypto = require("node:crypto");
 const root = __dirname;
 const port = Number(process.env.PORT || 5500);
 const kickToken = process.env.KICK_ACCESS_TOKEN || "";
-const adminPassword = process.env.ADMIN_PASSWORD || "squid-admin";
+// Conexión con el mod:
+//  - MOD_API_URL: URL del mod que devuelve el tiempo de los jugadores (modo "pull").
+//  - MOD_API_TOKEN: token opcional que se manda al mod como "Authorization: Bearer ...".
+//  - MOD_PUSH_TOKEN: si el mod prefiere enviar los datos, hace POST /api/time con este token (modo "push").
+const modApiUrl = process.env.MOD_API_URL || "";
+const modApiToken = process.env.MOD_API_TOKEN || "";
+const modPushToken = process.env.MOD_PUSH_TOKEN || "";
+const modCacheMs = Number(process.env.MOD_CACHE_MS || 2000);
 const dataDir = path.join(root, "data");
-const statusPath = path.join(dataDir, "status.json");
-const adminSessions = new Set();
+const snapshotPath = path.join(dataDir, "time.json");
+let modSnapshot = { payload: null, receivedAt: 0 };
+let modFetchPromise = null;
 
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
@@ -23,7 +31,9 @@ const mimeTypes = {
 function sendJson(response, status, payload) {
   response.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
-    "Access-Control-Allow-Origin": "*"
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Cache-Control": "no-store"
   });
   response.end(JSON.stringify(payload));
 }
@@ -54,18 +64,18 @@ function ensureDataDir() {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-function readStatusMap() {
+function loadSnapshot() {
   try {
-    const statusMap = JSON.parse(fs.readFileSync(statusPath, "utf8"));
-    return statusMap && typeof statusMap === "object" && !Array.isArray(statusMap) ? statusMap : {};
+    modSnapshot = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
   } catch (error) {
-    return {};
+    modSnapshot = { payload: null, receivedAt: 0 };
   }
 }
 
-function writeStatusMap(statusMap) {
+function saveSnapshot(payload) {
+  modSnapshot = { payload, receivedAt: Date.now() };
   ensureDataDir();
-  fs.writeFileSync(statusPath, `${JSON.stringify(statusMap, null, 2)}\n`);
+  fs.writeFile(snapshotPath, JSON.stringify(modSnapshot), () => {});
 }
 
 function getBearerToken(request) {
@@ -74,64 +84,52 @@ function getBearerToken(request) {
   return match ? match[1] : "";
 }
 
-function isAdminRequest(request) {
-  return adminSessions.has(getBearerToken(request));
+async function pullFromMod() {
+  const headers = { Accept: "application/json" };
+  if (modApiToken) headers.Authorization = `Bearer ${modApiToken}`;
+  const response = await fetch(modApiUrl, { headers, signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`El mod respondió ${response.status}`);
+  saveSnapshot(await response.json());
 }
 
-async function handleAdminLogin(request, response) {
-  try {
-    const body = await readJsonBody(request);
+async function handleTimeGet(request, response) {
+  const isFresh = Date.now() - modSnapshot.receivedAt < modCacheMs;
 
-    if (body.password !== adminPassword) {
-      sendJson(response, 401, { ok: false, error: "Invalid password" });
-      return;
+  if (modApiUrl && !isFresh) {
+    // Una sola petición al mod aunque haya muchos visitantes a la vez.
+    modFetchPromise = modFetchPromise || pullFromMod().finally(() => { modFetchPromise = null; });
+    try {
+      await modFetchPromise;
+    } catch (error) {
+      if (!modSnapshot.payload) {
+        sendJson(response, 502, { ok: false, error: error.message });
+        return;
+      }
     }
-
-    const token = crypto.randomBytes(32).toString("hex");
-    adminSessions.add(token);
-    sendJson(response, 200, { ok: true, token });
-  } catch (error) {
-    sendJson(response, 400, { ok: false, error: "Invalid request" });
   }
-}
 
-function handleAdminLogout(request, response) {
-  const token = getBearerToken(request);
-  if (token) adminSessions.delete(token);
-  sendJson(response, 200, { ok: true });
-}
-
-function handleStatus(request, response) {
-  sendJson(response, 200, { ok: true, statuses: readStatusMap() });
-}
-
-async function handleStatusUpdate(request, response) {
-  if (!isAdminRequest(request)) {
-    sendJson(response, 401, { ok: false, error: "Admin required" });
+  if (!modSnapshot.payload) {
+    sendJson(response, 503, { ok: false, error: "Todavía no hay datos del mod" });
     return;
   }
 
-  const match = new URL(request.url, `http://${request.headers.host}`).pathname.match(/^\/api\/players\/(\d+)\/status$/);
-  const playerId = match ? match[1] : "";
+  // Antigüedad de los datos: la web la usa para compensar el retraso y avisar si el mod dejó de enviar.
+  response.setHeader("X-Mod-Age-Ms", String(Math.max(0, Date.now() - modSnapshot.receivedAt)));
+  response.setHeader("Access-Control-Expose-Headers", "X-Mod-Age-Ms");
+  sendJson(response, 200, modSnapshot.payload);
+}
 
-  if (!playerId) {
-    sendJson(response, 404, { ok: false, error: "Not found" });
+async function handleTimePush(request, response) {
+  if (!modPushToken || getBearerToken(request) !== modPushToken) {
+    sendJson(response, 401, { ok: false, error: "Token inválido" });
     return;
   }
 
   try {
-    const body = await readJsonBody(request);
-    if (!["alive", "dead"].includes(body.status)) {
-      sendJson(response, 400, { ok: false, error: "Invalid status" });
-      return;
-    }
-
-    const statuses = readStatusMap();
-    statuses[playerId] = body.status;
-    writeStatusMap(statuses);
-    sendJson(response, 200, { ok: true, id: Number(playerId), status: body.status, statuses });
+    saveSnapshot(await readJsonBody(request));
+    sendJson(response, 200, { ok: true });
   } catch (error) {
-    sendJson(response, 400, { ok: false, error: "Invalid request" });
+    sendJson(response, 400, { ok: false, error: "JSON inválido" });
   }
 }
 
@@ -187,7 +185,7 @@ async function handleKickLive(request, response) {
 function serveStatic(request, response) {
   const requestUrl = new URL(request.url, `http://${request.headers.host}`);
   const decodedPath = decodeURIComponent(requestUrl.pathname);
-  const routePath = decodedPath === "/" || decodedPath === "/admin" ? "index.html" : decodedPath;
+  const routePath = decodedPath === "/" ? "index.html" : decodedPath;
   const filePath = path.normalize(path.join(root, routePath));
 
   if (!filePath.startsWith(root)) {
@@ -214,23 +212,20 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  if (request.method === "POST" && request.url === "/api/admin/login") {
-    handleAdminLogin(request, response);
+  const pathname = request.url.split("?")[0];
+
+  if (request.method === "GET" && pathname === "/healthz") {
+    sendJson(response, 200, { ok: true, has_data: Boolean(modSnapshot.payload) });
     return;
   }
 
-  if (request.method === "POST" && request.url === "/api/admin/logout") {
-    handleAdminLogout(request, response);
+  if (request.method === "GET" && pathname === "/api/time") {
+    handleTimeGet(request, response);
     return;
   }
 
-  if (request.method === "GET" && request.url === "/api/status") {
-    handleStatus(request, response);
-    return;
-  }
-
-  if (request.method === "PATCH" && request.url.match(/^\/api\/players\/\d+\/status$/)) {
-    handleStatusUpdate(request, response);
+  if (request.method === "POST" && pathname === "/api/time") {
+    handleTimePush(request, response);
     return;
   }
 
@@ -242,6 +237,9 @@ const server = http.createServer((request, response) => {
   serveStatic(request, response);
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`Squid tracker running at http://127.0.0.1:${port}`);
+loadSnapshot();
+
+server.listen(port, process.env.HOST || "127.0.0.1", () => {
+  console.log(`Paella Nation In Time en http://127.0.0.1:${port}`);
+  console.log(modApiUrl ? `Leyendo tiempo del mod: ${modApiUrl}` : "MOD_API_URL no configurada: esperando POST /api/time del mod");
 });
