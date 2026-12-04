@@ -13,7 +13,7 @@ const creators = [
   {"id": 7, "zone": 1, "name": "the_bori__", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
   {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
   {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl_", "aliases": ["papikayl_", "papikayll"]},
-  {"id": 10, "zone": 1, "name": "matcrash15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]}, // falta nombre de Minecraft
+  {"id": 10, "zone": 1, "name": "matcrash15", "minecraftName": "Matcrash_15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]},
   {"id": 11, "zone": 1, "name": "frank_gamer.20", "minecraftName": "Frank_Gamer", "streamPlatform": "kick", "streamName": "frank-gamer19", "aliases": ["frank-gamer19", "frank_gamer.20"]},
   {"id": 12, "zone": 1, "name": "sompra.ez", "streamName": "elsompra", "aliases": ["elsompra", "sompra.ez", "sompraez"]}, // falta nombre de Minecraft
   {"id": 13, "zone": 1, "name": "litrphof", "streamName": "litrph", "aliases": ["litrph", "litrphof", "litrphtwitch"]}, // falta nombre de Minecraft
@@ -24,8 +24,8 @@ const creators = [
   {"id": 18, "zone": 1, "name": "elshark__", "streamPlatform": "kick", "streamName": "elshark", "aliases": ["elshark", "elshark__"]}, // falta nombre de Minecraft
   // ---- Zona 2 · Media ----
   {"id": 19, "zone": 2, "name": "valenpeach", "streamName": "valenpeach", "aliases": ["valenpeach"]}, // falta nombre de Minecraft
-  {"id": 20, "zone": 2, "name": "keri_tv", "minecraftName": "xKERI_TVx", "streamName": "keri_tv", "aliases": ["keri_tv"]},
-  {"id": 21, "zone": 2, "name": "_el_koshi", "streamName": "el_koyi", "aliases": ["_el_koshi", "el_koyi", "thekoyi"]}, // falta nombre de Minecraft
+  {"id": 20, "zone": 2, "name": "keri_tv", "minecraftName": "keri_tv", "streamName": "keri_tv", "aliases": ["keri_tv", "xKERI_TVx"]},
+  {"id": 21, "zone": 2, "name": "_el_koshi", "minecraftName": "Elkoyi95", "streamName": "el_koyi", "aliases": ["_el_koshi", "el_koyi", "thekoyi", "Elkoyi95"]},
   {"id": 22, "zone": 2, "name": "simonardila", "minecraftName": "Simonardila", "streamName": "simonardila", "aliases": ["simonardila"]},
   {"id": 23, "zone": 2, "name": "lgalea_", "streamName": "l_galea", "aliases": ["l-galea", "l_galea", "lgalea_"], "minecraftName": "L_Galea"},
   {"id": 24, "zone": 2, "name": "photis._", "minecraftName": "TTVPhotis", "streamName": "phootis", "aliases": ["phootis", "photis._"]},
