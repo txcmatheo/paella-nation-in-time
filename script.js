@@ -310,6 +310,51 @@ function upgradeToLayeredHead(avatar, player) {
   });
 }
 
+// ---------- Cabeza en cubo 3D (podio) ----------
+// Las seis caras de la cabeza salen de la skin; la segunda capa es otro cubo un poco más grande.
+// Coordenadas de cada cara en la skin: [x, y] de un cuadrado de 8x8.
+const HEAD_FACES = {
+  front: [8, 8], back: [24, 8], right: [0, 8], left: [16, 8], top: [8, 0], bottom: [16, 0]
+};
+const HAT_OFFSET = 32;
+
+function buildCube(skin, offsetX, className) {
+  const cube = document.createElement("div");
+  cube.className = `head-cube ${className}`;
+  Object.entries(HEAD_FACES).forEach(([side, [x, y]]) => {
+    const face = document.createElement("canvas");
+    face.className = `head-face head-${side}`;
+    face.width = 8;
+    face.height = 8;
+    const context = face.getContext("2d");
+    context.imageSmoothingEnabled = false;
+    context.drawImage(skin.image, x + offsetX, y, 8, 8, 0, 0, 8, 8);
+    cube.append(face);
+  });
+  return cube;
+}
+
+function renderHead3D(avatar, player) {
+  // Mientras carga la skin se ve la cara normal.
+  renderMinecraftHead(avatar, player);
+  const token = Symbol("head3d");
+  avatar.headToken = token;
+  loadSkin(player).then((skin) => {
+    if (avatar.headToken !== token) return;
+    const head = document.createElement("div");
+    head.className = "head-3d";
+    head.append(buildCube(skin, 0, "is-base"));
+    if (skin.hasOverlay) head.append(buildCube(skin, HAT_OFFSET, "is-hat"));
+    // Cada cabeza empieza en un punto distinto del giro.
+    head.style.animationDelay = `${-Math.random() * 8}s`;
+    avatar.classList.remove("is-pixel", "has-skin-texture");
+    avatar.classList.add("has-head-3d");
+    avatar.replaceChildren(head);
+  }).catch(() => {
+    // Sin skin se queda la cara plana.
+  });
+}
+
 function renderMinecraftHead(avatar, player) {
   if (player.skinTexture) {
     renderSkinTexture(avatar, player);
@@ -1099,7 +1144,7 @@ function updatePodium(withTime) {
       const avatar = document.createElement("div");
       avatar.className = "avatar";
       ring.append(avatar);
-      renderMinecraftHead(avatar, player);
+      renderHead3D(avatar, player);
       const name = document.createElement("h3");
       name.textContent = player.name;
       const zone = document.createElement("span");
