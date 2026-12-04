@@ -60,9 +60,9 @@ const creators = [
   {"id": 52, "zone": 3, "name": "Mike", "minecraftName": "6MrMike9", "streamPlatform": "tiktok", "streamName": "6torres9", "aliases": ["6Mrmike9", "6torres9", "Mike"]},
   {"id": 53, "zone": 3, "name": "electroinsanity", "minecraftName": "Electrolnsanity", "streamName": "electroinsanity", "aliases": ["electroinsanity"]},
   {"id": 54, "zone": 3, "name": "LitDeivi", "minecraftName": "LitDeivi", "streamName": "litdeivi", "aliases": ["litdeivi", "litdeivi_"]},
-  // Registrados en la whitelist. Sin zona fija: la toman de su clase en el servidor (social_classes.json).
-  {"id": 55, "name": "RaiGamess", "minecraftName": "RaiGamess", "streamName": "raigamess", "aliases": ["RaiGamess"]},
-  {"id": 56, "name": "Santiibuxi", "minecraftName": "Santiibuxi", "streamName": "santiibuxi", "aliases": ["Santi", "santiibuxi"]},
+  // Registrados después en la whitelist. ScarcorVz sin zona fija: la toma de su clase en el servidor (social_classes.json).
+  {"id": 55, "zone": 2, "name": "RaiGamess", "minecraftName": "RaiGamess", "streamName": "raigamess", "aliases": ["RaiGamess"]},
+  {"id": 56, "zone": 1, "name": "Santiibuxi", "minecraftName": "Santiibuxi", "streamName": "santiibuxi", "aliases": ["Santi", "santiibuxi"]},
   {"id": 57, "name": "ScarcorVz", "minecraftName": "ScarcorVz", "streamName": "scarcorvz", "aliases": ["scarcorvz"]},
 ];
 
