@@ -21,7 +21,7 @@ const creators = [
   {"id": 15, "zone": 1, "name": "Ivaneofi", "minecraftName": "ivaneofi", "streamName": "ivaneofi", "aliases": ["Ivaneofi"]},
   {"id": 16, "zone": 1, "name": "luisdjg_", "minecraftName": "LuisDJG", "streamName": "luisdjg_", "aliases": ["luisdjg_"]},
   {"id": 17, "zone": 1, "name": "zitrocol", "minecraftName": "ZitroCOL", "streamName": "zitrocol", "aliases": ["ZitroSSJ", "zitro.clips"]},
-  {"id": 18, "zone": 1, "name": "elshark__", "streamPlatform": "kick", "streamName": "elshark", "aliases": ["elshark", "elshark__"]}, // falta nombre de Minecraft
+  {"id": 18, "zone": 1, "name": "elshark__", "minecraftName": "ElShark_", "streamPlatform": "kick", "streamName": "elshark", "aliases": ["elshark", "elshark__"]},
   // ---- Zona 2 · Media ----
   {"id": 19, "zone": 2, "name": "valenpeach", "streamName": "valenpeach", "aliases": ["valenpeach"]}, // falta nombre de Minecraft
   {"id": 20, "zone": 2, "name": "keri_tv", "minecraftName": "keri_tv", "streamName": "keri_tv", "aliases": ["keri_tv", "xKERI_TVx"]},
@@ -33,7 +33,7 @@ const creators = [
   {"id": 26, "zone": 2, "name": "carlogato_", "minecraftName": "CarloGato", "streamPlatform": "kick", "streamName": "CarloGato", "aliases": ["CarloGato", "CarloGato_", "carlogato_"]},
   {"id": 27, "zone": 2, "name": "kelosg7", "minecraftName": "KelosG7s", "streamName": "kelosg7", "aliases": ["kelosg7"]},
   {"id": 28, "zone": 2, "name": "MilzyVT", "minecraftName": "MilzyVT", "streamName": "milzyvt", "aliases": ["milzyvt", "milzyvtuber"]},
-  {"id": 29, "zone": 2, "name": "nicole_pumm", "streamName": "nicole_pumm", "aliases": ["nicole_pumm"]}, // falta nombre de Minecraft
+  {"id": 29, "zone": 2, "name": "nicole_pumm", "minecraftName": "nicole_pumm", "streamName": "nicole_pumm", "aliases": ["nicole_pumm"]},
   {"id": 30, "zone": 2, "name": "sandia.enjoyer", "minecraftName": "saaandia", "streamName": "sandia_enjoyer", "aliases": ["sandia.enjoyer", "sandia_enjoyer"]},
   {"id": 31, "zone": 2, "name": "luna_xfs04", "streamPlatform": "kick", "streamName": "luna-xfs04", "aliases": ["luna_xfs04"]}, // falta nombre de Minecraft
   {"id": 32, "zone": 2, "name": "grena__rd", "minecraftName": "grena_rd", "streamPlatform": "kick", "streamName": "grena-rd", "aliases": ["grena__rd"]},
@@ -42,7 +42,7 @@ const creators = [
   {"id": 35, "zone": 2, "name": "lapecosagg", "streamName": "lapecosagg", "aliases": ["lapecosagg"]}, // falta nombre de Minecraft
   {"id": 36, "zone": 2, "name": "sutd33", "minecraftName": "sutd33", "streamName": "sutd33", "aliases": []},
   // ---- Zona 3 · Pobre ----
-  {"id": 37, "zone": 3, "name": "SrDadaTV", "streamName": "SrDadaTV", "aliases": ["SrDadaTV"]}, // falta nombre de Minecraft
+  {"id": 37, "zone": 3, "name": "SrDadaTV", "minecraftName": "SrDadaTV", "streamName": "SrDadaTV", "aliases": ["SrDadaTV"]},
   {"id": 38, "zone": 3, "name": "valdrocck", "streamName": "valdrocck", "aliases": ["valdrocck", "valdrocckofic"]}, // falta nombre de Minecraft
   {"id": 39, "zone": 3, "name": "josueee_ry", "aliases": ["josueee_ry"]}, // falta nombre de Minecraft
   {"id": 40, "zone": 3, "name": "javiamf", "minecraftName": "javiamf", "streamName": "javiamf", "aliases": ["javiamf"]},
