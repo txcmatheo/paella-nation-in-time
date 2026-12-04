@@ -210,7 +210,7 @@ function skinUrls(player) {
   // Primero nuestro servidor, que la pide directamente a Mojang (siempre la skin actual).
   // Los servicios públicos quedan de respaldo: a veces dan skins viejas o la de Steve.
   return [
-    `/api/skin/${id}`,
+    `/api/skin/${id}?v=2`,
     `https://minotar.net/skin/${id}`,
     `https://crafthead.net/skin/${id}`,
     `https://mc-heads.net/skin/${id}`
