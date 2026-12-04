@@ -746,8 +746,12 @@ function updateFeedStatus() {
     return;
   }
   if (!lastSuccessAt) {
-    box.dataset.state = lastError ? "error" : "connecting";
-    text.textContent = lastError
+    // 503 = la web funciona pero el servidor de Minecraft aún no ha enviado datos.
+    const waitingForMod = lastError === "HTTP 503";
+    box.dataset.state = lastError && !waitingForMod ? "error" : "connecting";
+    text.textContent = waitingForMod
+      ? "Esperando al servidor de Minecraft…"
+      : lastError
       ? `Sin conexión con el servidor (${lastError}). Reintentando…`
       : "Conectando con el servidor…";
     return;
