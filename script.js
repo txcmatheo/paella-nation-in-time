@@ -64,6 +64,8 @@ const creators = [
   {"id": 55, "zone": 2, "name": "RaiGamess", "minecraftName": "RaiGamess", "streamName": "raigamess", "aliases": ["RaiGamess"]},
   {"id": 56, "zone": 1, "name": "Santiibuxi", "minecraftName": "Santiibuxi", "streamName": "santiibuxi", "aliases": ["Santi", "santiibuxi"]},
   {"id": 57, "name": "ScarcorVz", "minecraftName": "ScarcorVz", "streamName": "scarcorvz", "aliases": ["scarcorvz"]},
+  {"id": 58, "zone": 1, "name": "Yuuka999", "minecraftName": "Yuuka999", "aliases": ["Yuuka", "yuuka999"]},
+  {"id": 59, "zone": 3, "name": "elcheloos", "minecraftName": "elcheloos", "streamName": "elcheloos", "aliases": ["elcheloos"]},
 ];
 
 // ---------- Utilidades heredadas del tracker original ----------
