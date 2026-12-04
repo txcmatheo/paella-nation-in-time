@@ -8,7 +8,7 @@ const creators = [
   {"id": 2, "zone": 1, "name": "ValentinaRogil", "streamName": "valentinarogil", "aliases": ["ValentinaRogil", "valentinarogil"]}, // falta nombre de Minecraft
   {"id": 3, "zone": 1, "name": "soypiini", "minecraftName": "soypiini", "streamName": "soypiini", "aliases": ["Soypiini"]},
   {"id": 4, "zone": 1, "name": "xeljota", "minecraftName": "xElJota", "streamName": "xeljota", "aliases": ["xeljota"]},
-  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla"]}, // falta nombre de Minecraft
+  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "minecraftName": "Ariwoky", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla", "Ariiwoky"]},
   {"id": 6, "zone": 1, "name": "Bambirini", "minecraftName": "Bambirinii", "streamName": "bambirini", "aliases": ["Bambirini", "bambirini", "bambirini1", "bambiriniii"]},
   {"id": 7, "zone": 1, "name": "the_bori__", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
   {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
