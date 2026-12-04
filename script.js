@@ -207,8 +207,10 @@ const skinCache = new Map();
 
 function skinUrls(player) {
   const id = encodeURIComponent(player.minecraftUuid || player.minecraftName);
-  // Minotar va primero: devuelve la skin actual de Mojang. mc-heads a veces guarda skins viejas.
+  // Primero nuestro servidor, que la pide directamente a Mojang (siempre la skin actual).
+  // Los servicios públicos quedan de respaldo: a veces dan skins viejas o la de Steve.
   return [
+    `/api/skin/${id}`,
     `https://minotar.net/skin/${id}`,
     `https://crafthead.net/skin/${id}`,
     `https://mc-heads.net/skin/${id}`
