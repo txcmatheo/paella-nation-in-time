@@ -10,7 +10,7 @@ const creators = [
   {"id": 4, "zone": 1, "name": "xeljota", "minecraftName": "xElJota", "streamName": "xeljota", "aliases": ["xeljota"]},
   {"id": 5, "zone": 1, "name": "Ari_Escamilla", "minecraftName": "Ariwoky", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla", "Ariiwoky"]},
   {"id": 6, "zone": 1, "name": "Bambirini", "minecraftName": "Bambirinii", "streamName": "bambirini", "aliases": ["Bambirini", "bambirini", "bambirini1", "bambiriniii"]},
-  {"id": 7, "zone": 1, "name": "the_bori__", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]}, // falta nombre de Minecraft
+  {"id": 7, "zone": 1, "name": "the_bori__", "minecraftName": "thebori", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]},
   {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
   {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl_", "aliases": ["papikayl_", "papikayll"]},
   {"id": 10, "zone": 1, "name": "matcrash15", "minecraftName": "Matcrash_15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]},
