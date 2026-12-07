@@ -664,7 +664,7 @@ const cardRefs = new Map(); // id -> { node, time, pill, delta }
 
 function currentSeconds(player) {
   if (player.baseSeconds === null) return null;
-  const ticking = !clockPaused && !player.forcedDead && (player.online !== false || config.tickOffline);
+  const ticking = !clockPaused && !config.postponed && !player.forcedDead && (player.online !== false || config.tickOffline);
   if (!ticking) return Math.max(0, player.baseSeconds);
   const elapsed = ((performance.now() - player.syncedAt) / 1000) * player.drainRate;
   return Math.max(0, player.baseSeconds - elapsed);
@@ -839,6 +839,8 @@ async function fetchModData() {
 }
 
 async function pollMod() {
+  // Evento aplazado: no se piden datos, así todos los relojes quedan sin definir.
+  if (config.postponed) { updateFeedStatus(); return; }
   try {
     const { payload, ageMs } = await fetchModData();
     // lastSuccessAt = momento en que el mod generó los datos (no cuando la web los pidió).
@@ -886,6 +888,11 @@ function demoPayload() {
 function updateFeedStatus() {
   const box = el("feed-status");
   const text = el("feed-text");
+  if (config.postponed) {
+    box.dataset.state = "demo";
+    text.textContent = "Evento aplazado hasta nuevo aviso";
+    return;
+  }
   if (isDemo) {
     box.dataset.state = "demo";
     text.textContent = "Modo demo · datos simulados";
@@ -1075,10 +1082,20 @@ function updateStats() {
 // ---------- Día del evento / cuenta atrás ----------
 
 const eventStartMs = config.eventStart ? Date.parse(config.eventStart) : NaN;
+// Evento aplazado: se avisa en la página y no se muestran tiempos (todos quedan sin definir).
+const eventPostponed = Boolean(config.postponed);
 
 function updateEventPhase() {
   const box = el("event-phase");
   if (!box) return;
+  const note = el("postponed-note");
+  if (note) note.hidden = !eventPostponed;
+  if (eventPostponed) {
+    box.hidden = false;
+    box.dataset.phase = "postponed";
+    box.textContent = "Evento aplazado";
+    return;
+  }
   const now = Date.now();
   if (Number.isFinite(eventStartMs) && now < eventStartMs) {
     box.hidden = false;

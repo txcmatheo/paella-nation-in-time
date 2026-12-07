@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Russo+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261204-v8">
+    <link rel="stylesheet" href="styles.css?v=20261207-v9">
   </head>
   <body>
     <canvas id="time-rain" aria-hidden="true"></canvas>
@@ -28,6 +28,7 @@
           <img class="event-logo" src="assets/logo/paella-nation-in-time.webp" width="1100" height="631" alt="Paella Nation In Time">
         </h1>
         <p class="tagline">El tiempo es la moneda. <b>Si llega a cero, quedas fuera.</b></p>
+        <p class="postponed-note" id="postponed-note" role="status" hidden>Evento aplazado hasta nuevo aviso</p>
 
         <div class="arm" aria-live="polite">
           <span class="arm-label">Tiempo total en circulación</span>
@@ -156,13 +157,16 @@
         tickOffline: false,
         // Inicio del evento: 4 de diciembre a las 19:00, hora del centro de México (UTC-6).
         // Antes de esta hora se muestra una cuenta atrás.
-        eventStart: "2026-12-04T19:00:00-06:00"
+        eventStart: "2026-12-04T19:00:00-06:00",
+        // postponed: true = evento aplazado. La página lo avisa y no muestra tiempos (todos sin definir).
+        // Para reanudar: pon false y cambia eventStart a la nueva fecha.
+        postponed: true
       };
 
       window.PAELLA_FORCE_LIVE_PLAYERS = [
         // Canales que quieras mostrar en vivo aunque falle el chequeo automático.
       ];
     </script>
-    <script src="script.js?v=20261204-v26"></script>
+    <script src="script.js?v=20261207-v27"></script>
   </body>
 </html>
