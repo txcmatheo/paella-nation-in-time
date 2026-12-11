@@ -53,7 +53,30 @@ body {
 
 :focus-visible { outline: 2px solid var(--time); outline-offset: 2px; }
 
+/* Fondo: lluvia de dígitos + líneas de monitor + viñeta */
+#time-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.25) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+}
+
 .shell {
+  position: relative;
+  z-index: 2;
   width: min(1320px, 100% - 48px);
   margin: 0 auto;
   padding: 24px 0 64px;
@@ -570,4 +593,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .head-3d { transform: rotateX(-16deg) rotateY(-28deg); }
+  #time-rain { display: none; }
 }

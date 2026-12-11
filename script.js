@@ -1272,6 +1272,7 @@ searchInput.addEventListener("input", render);
 sortSelect.addEventListener("change", render);
 
 render();
+startTimeRain();
 updateEventPhase();
 pollMod();
 setInterval(pollMod, config.pollMs);
