@@ -625,6 +625,8 @@ const config = {
 };
 const urlParams = new URLSearchParams(window.location.search);
 const isDemo = urlParams.has("demo");
+// Evento aplazado: la página lo avisa y no muestra tiempos. En ?demo se ignora para poder probar el diseño.
+const isPostponed = Boolean(config.postponed) && !isDemo;
 const streamCheckInterval = 5 * 60 * 1000;
 
 const players = creators.map((creator) => ({
@@ -664,7 +666,7 @@ const cardRefs = new Map(); // id -> { node, time, pill, delta }
 
 function currentSeconds(player) {
   if (player.baseSeconds === null) return null;
-  const ticking = !clockPaused && !config.postponed && !player.forcedDead && (player.online !== false || config.tickOffline);
+  const ticking = !clockPaused && !isPostponed && !player.forcedDead && (player.online !== false || config.tickOffline);
   if (!ticking) return Math.max(0, player.baseSeconds);
   const elapsed = ((performance.now() - player.syncedAt) / 1000) * player.drainRate;
   return Math.max(0, player.baseSeconds - elapsed);
@@ -840,7 +842,7 @@ async function fetchModData() {
 
 async function pollMod() {
   // Evento aplazado: no se piden datos, así todos los relojes quedan sin definir.
-  if (config.postponed) { updateFeedStatus(); return; }
+  if (isPostponed) { updateFeedStatus(); return; }
   try {
     const { payload, ageMs } = await fetchModData();
     // lastSuccessAt = momento en que el mod generó los datos (no cuando la web los pidió).
@@ -888,9 +890,9 @@ function demoPayload() {
 function updateFeedStatus() {
   const box = el("feed-status");
   const text = el("feed-text");
-  if (config.postponed) {
+  if (isPostponed) {
     box.dataset.state = "demo";
-    text.textContent = "Evento aplazado hasta nuevo aviso";
+    text.textContent = "Relojes detenidos";
     return;
   }
   if (isDemo) {
@@ -1073,7 +1075,7 @@ function updateStats() {
     setClock(timeBox, members.some((player) => currentSeconds(player) !== null) ? zoneTime : null);
     if (countBox) countBox.textContent = `${inGame} de ${members.length} siguen en juego`;
     const bar = el(`zone-${zone}-bar`);
-    if (bar) bar.style.width = `${members.length ? (inGame / members.length) * 100 : 0}%`;
+    if (bar) bar.style.transform = `scaleX(${members.length ? inGame / members.length : 0})`;
   });
 
   updatePodium(withTime);
@@ -1082,18 +1084,15 @@ function updateStats() {
 // ---------- Día del evento / cuenta atrás ----------
 
 const eventStartMs = config.eventStart ? Date.parse(config.eventStart) : NaN;
-// Evento aplazado: se avisa en la página y no se muestran tiempos (todos quedan sin definir).
-const eventPostponed = Boolean(config.postponed);
 
 function updateEventPhase() {
   const box = el("event-phase");
   if (!box) return;
   const note = el("postponed-note");
-  if (note) note.hidden = !eventPostponed;
-  if (eventPostponed) {
-    box.hidden = false;
-    box.dataset.phase = "postponed";
-    box.textContent = "Evento aplazado";
+  if (note) note.hidden = !config.postponed;
+  // Aplazado: el aviso ya está en el inicio, así que la etiqueta de fase se oculta.
+  if (config.postponed) {
+    box.hidden = true;
     return;
   }
   const now = Date.now();
@@ -1129,7 +1128,7 @@ function updatePodium(withTime) {
     if (!top.length) {
       const empty = document.createElement("p");
       empty.className = "podium-empty";
-      empty.textContent = "El podio aparece en cuanto el servidor envíe el tiempo de los jugadores.";
+      empty.textContent = "El podio aparece cuando el servidor envíe el tiempo de los jugadores";
       box.append(empty);
     }
     // Orden visual: 2.º, 1.º, 3.º
@@ -1273,7 +1272,6 @@ searchInput.addEventListener("input", render);
 sortSelect.addEventListener("change", render);
 
 render();
-startTimeRain();
 updateEventPhase();
 pollMod();
 setInterval(pollMod, config.pollMs);
