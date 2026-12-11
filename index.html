@@ -4,11 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Paella Nation In Time · Reloj de jugadores</title>
+    <meta name="description" content="Sigue en directo el tiempo de vida de cada creador en Paella Nation In Time, el evento de Minecraft donde el tiempo es la moneda">
+    <meta name="theme-color" content="#0b0d0c">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Paella Nation In Time">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Paella Nation In Time · Reloj de jugadores">
+    <meta property="og:description" content="Sigue en directo el tiempo de vida de cada creador en Paella Nation In Time, el evento de Minecraft donde el tiempo es la moneda">
+    <meta property="og:url" content="https://paella-in-time.onrender.com/">
+    <meta property="og:image" content="https://paella-in-time.onrender.com/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de Paella Nation In Time sobre un fondo verde de dígitos">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paella Nation In Time · Reloj de jugadores">
+    <meta name="twitter:description" content="Sigue en directo el tiempo de vida de cada creador en Paella Nation In Time, el evento de Minecraft donde el tiempo es la moneda">
+    <meta name="twitter:image" content="https://paella-in-time.onrender.com/assets/og-image.jpg">
     <link rel="icon" href="assets/logo/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261211-v12">
+    <link rel="stylesheet" href="styles.css?v=20261211-v13">
   </head>
   <body>
     <canvas id="time-rain" aria-hidden="true"></canvas>
@@ -45,34 +61,39 @@
         </div>
       </header>
 
+      <section class="live-strip" id="live-strip" aria-labelledby="live-strip-label" hidden>
+        <span class="live-strip-label" id="live-strip-label">En directo ahora</span>
+        <div class="live-strip-items" id="live-strip-items"></div>
+      </section>
+
       <section class="ticker" aria-label="Movimientos de tiempo">
         <span class="ticker-label">Movimientos</span>
         <div class="ticker-track"><div class="ticker-items" id="ticker"><span class="ticker-empty">Esperando movimientos de tiempo…</span></div></div>
       </section>
 
-      <section class="block">
-        <h2 class="block-title"><span>01</span>Los más ricos</h2>
+      <section class="block block-podium">
+        <h2 class="block-title"><span aria-hidden="true"></span>Los más ricos</h2>
         <div class="podium" id="podium"></div>
       </section>
 
       <section class="block">
-        <h2 class="block-title"><span>02</span>Distritos</h2>
+        <h2 class="block-title"><span aria-hidden="true"></span>Distritos</h2>
         <div class="zones" aria-label="Resumen por zona">
-          <button class="zone-card zone-filter" type="button" data-zone="1">
+          <button class="zone-card zone-filter" type="button" aria-pressed="false" data-zone="1">
             <span class="zone-kicker">Zona 1</span>
             <span class="zone-name">Ricos</span>
             <strong class="digits zone-time" id="zone-1-time">--:--:--:--</strong>
             <span class="zone-bar"><i id="zone-1-bar"></i></span>
             <span class="zone-count" id="zone-1-count"></span>
           </button>
-          <button class="zone-card zone-filter" type="button" data-zone="2">
+          <button class="zone-card zone-filter" type="button" aria-pressed="false" data-zone="2">
             <span class="zone-kicker">Zona 2</span>
             <span class="zone-name">Media</span>
             <strong class="digits zone-time" id="zone-2-time">--:--:--:--</strong>
             <span class="zone-bar"><i id="zone-2-bar"></i></span>
             <span class="zone-count" id="zone-2-count"></span>
           </button>
-          <button class="zone-card zone-filter" type="button" data-zone="3">
+          <button class="zone-card zone-filter" type="button" aria-pressed="false" data-zone="3">
             <span class="zone-kicker">Zona 3</span>
             <span class="zone-name">Pobre</span>
             <strong class="digits zone-time" id="zone-3-time">--:--:--:--</strong>
@@ -83,22 +104,22 @@
       </section>
 
       <section class="block">
-        <h2 class="block-title"><span>03</span>Jugadores</h2>
+        <h2 class="block-title"><span aria-hidden="true"></span>Jugadores</h2>
         <div class="controls" aria-label="Controles">
           <label class="search-field">
-            <input id="search" type="search" placeholder="Buscar jugador o canal" autocomplete="off">
+            <input id="search" type="search" placeholder="Buscar jugador o canal" aria-label="Buscar jugador o canal" autocomplete="off">
           </label>
           <div class="segmented" role="group" aria-label="Filtrar por zona">
-            <button class="zone-filter zone-chip active" type="button" data-zone="all">Todas</button>
-            <button class="zone-filter zone-chip" type="button" data-zone="1">Ricos</button>
-            <button class="zone-filter zone-chip" type="button" data-zone="2">Media</button>
-            <button class="zone-filter zone-chip" type="button" data-zone="3">Pobre</button>
+            <button class="zone-filter zone-chip active" type="button" data-zone="all" aria-pressed="true">Todas</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="1" aria-pressed="false">Ricos</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="2" aria-pressed="false">Media</button>
+            <button class="zone-filter zone-chip" type="button" data-zone="3" aria-pressed="false">Pobre</button>
           </div>
-          <div class="segmented" role="group" aria-label="Filtrar por estado">
-            <button class="filter active" type="button" data-filter="all">Todos</button>
-            <button class="filter" type="button" data-filter="alive">Con tiempo</button>
-            <button class="filter" type="button" data-filter="danger">En peligro</button>
-            <button class="filter" type="button" data-filter="dead">Sin tiempo</button>
+          <div class="segmented segmented-state" role="group" aria-label="Filtrar por estado">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter" type="button" data-filter="alive" aria-pressed="false">Con tiempo</button>
+            <button class="filter" type="button" data-filter="danger" aria-pressed="false">En peligro</button>
+            <button class="filter" type="button" data-filter="dead" aria-pressed="false">Sin tiempo</button>
           </div>
           <label class="sort-field">
             <span>Orden</span>
@@ -167,6 +188,6 @@
         // Canales que quieras mostrar en vivo aunque falle el chequeo automático.
       ];
     </script>
-    <script src="script.js?v=20261211-v30"></script>
+    <script src="script.js?v=20261211-v31"></script>
   </body>
 </html>

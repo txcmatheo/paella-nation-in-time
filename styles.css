@@ -239,7 +239,8 @@ body {
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Bloques ---------- */
-.block { margin-top: 48px; }
+.shell { counter-reset: block; }
+.block { margin-top: 48px; counter-increment: block; }
 .block-title {
   display: flex;
   align-items: baseline;
@@ -251,6 +252,7 @@ body {
   text-wrap: balance;
 }
 .block-title span { color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 400; }
+.block-title span::before { content: counter(block, decimal-leading-zero); }
 
 /* ---------- Podio ---------- */
 .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 12px; max-width: 920px; margin: 0 auto; }
@@ -363,7 +365,7 @@ body {
 }
 .filter:hover, .zone-chip:hover { color: var(--text); }
 .filter.active, .zone-chip.active { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
-.zone-chip[data-zone]:not([data-zone="all"])::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--zone-1); }
+.zone-chip:not([data-zone="all"])::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--zone-1); }
 .zone-chip[data-zone="2"]::before { background: var(--zone-2); }
 .zone-chip[data-zone="3"]::before { background: var(--zone-3); }
 .sort-field { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
@@ -511,6 +513,78 @@ body {
 .site-footer p { margin: 0; }
 .studio-logo { width: 104px; height: auto; opacity: 0.7; }
 
+/* ---------- En directo ahora ---------- */
+.live-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.live-strip[hidden] { display: none; }
+.live-strip-label { display: inline-flex; flex: none; align-items: center; gap: 8px; color: var(--text); font-size: 13px; font-weight: 500; }
+.live-strip-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dead); }
+.live-strip-items { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.live-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--raised);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 140ms var(--ease);
+}
+.live-chip:hover { border-color: var(--line-strong); }
+.live-chip:active { transform: scale(0.98); }
+.live-chip-face { width: 32px; height: 32px; flex: none; }
+.live-chip-text { display: grid; line-height: 16px; }
+.live-chip-text b { font-size: 13px; font-weight: 500; }
+.live-chip-text small { color: var(--muted); font-size: 12px; }
+
+/* Estado vacío con una acción */
+.empty-state p { margin: 0 0 12px; }
+.empty-action {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease);
+}
+.empty-action:hover { border-color: rgba(236, 241, 238, 0.24); }
+.empty-action:active { transform: scale(0.98); }
+
+/* Animaciones en bucle en pausa cuando su bloque no se ve */
+.is-offscreen .ticker-items,
+.is-offscreen .head-3d { animation-play-state: paused; }
+
+/* ---------- Evento aplazado ----------
+   Sin relojes: solo el aviso y la lista de jugadores con su cara, zona y canal. */
+.is-postponed .topbar,
+.is-postponed .arm,
+.is-postponed .stats,
+.is-postponed .ticker,
+.is-postponed .block-podium,
+.is-postponed .zone-time,
+.is-postponed .zone-bar,
+.is-postponed .segmented-state,
+.is-postponed .sort-field,
+.is-postponed .arm-clock,
+.is-postponed .card-foot { display: none; }
+.is-postponed .player-card { padding-bottom: 20px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .zones { grid-template-columns: 1fr; }
@@ -544,6 +618,7 @@ body {
   .arm-clock .digits { font-size: clamp(13px, 4.2vw, 17px); }
   .avatar-ring { width: 64px; height: 64px; }
   .ticker-label { padding: 8px 12px; }
+  .live-strip { flex-direction: column; align-items: stretch; padding: 12px; }
 }
 
 @media (max-width: 360px) {

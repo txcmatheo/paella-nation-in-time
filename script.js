@@ -1030,7 +1030,14 @@ function render() {
   if (!list.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "Ningún jugador coincide con la búsqueda";
+    const message = document.createElement("p");
+    message.textContent = "Ningún jugador coincide con la búsqueda";
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "empty-action";
+    reset.textContent = "Quitar filtros";
+    reset.addEventListener("click", clearFilters);
+    empty.append(message, reset);
     grid.append(empty);
   }
 
@@ -1073,7 +1080,9 @@ function updateStats() {
     const timeBox = el(`zone-${zone}-time`);
     const countBox = el(`zone-${zone}-count`);
     setClock(timeBox, members.some((player) => currentSeconds(player) !== null) ? zoneTime : null);
-    if (countBox) countBox.textContent = `${inGame} de ${members.length} siguen en juego`;
+    if (countBox) countBox.textContent = isPostponed
+      ? `${members.length} jugadores`
+      : `${inGame} de ${members.length} siguen en juego`;
     const bar = el(`zone-${zone}-bar`);
     if (bar) bar.style.transform = `scaleX(${members.length ? inGame / members.length : 0})`;
   });
@@ -1248,29 +1257,111 @@ async function refreshStreamStatuses() {
     updateStreamBadge(player);
   }));
   updateStats();
+  renderLiveStrip();
+}
+
+// ---------- Franja "En directo ahora" ----------
+
+let liveStripKey = "";
+function renderLiveStrip() {
+  const strip = el("live-strip");
+  const items = el("live-strip-items");
+  if (!strip || !items) return;
+  const live = players.filter((player) => streamStates.get(player.id)?.status === "live");
+  strip.hidden = !live.length;
+  const key = live.map((player) => player.id).join(",");
+  if (key !== liveStripKey) {
+    liveStripKey = key;
+    items.replaceChildren(...live.map((player) => {
+      const link = document.createElement("a");
+      link.className = "live-chip";
+      link.href = streamUrl(player);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.dataset.id = player.id;
+      const avatar = document.createElement("div");
+      avatar.className = "avatar live-chip-face";
+      avatar.setAttribute("aria-hidden", "true");
+      renderMinecraftHead(avatar, player);
+      const text = document.createElement("span");
+      text.className = "live-chip-text";
+      const name = document.createElement("b");
+      name.textContent = player.name;
+      const meta = document.createElement("small");
+      text.append(name, meta);
+      link.append(avatar, text);
+      return link;
+    }));
+  }
+  items.querySelectorAll(".live-chip").forEach((link) => {
+    const player = players.find((item) => String(item.id) === link.dataset.id);
+    const state = streamStates.get(player?.id);
+    if (!player || !state) return;
+    const viewers = Number(state.viewerCount);
+    link.querySelector("small").textContent = Number.isFinite(viewers) && viewers > 0
+      ? `${streamPlatformLabel(player)} · ${viewers.toLocaleString("es-MX")} espectadores`
+      : streamPlatformLabel(player);
+    link.title = state.title ? `${player.name}: ${state.title}` : `Abrir ${player.name} en ${streamPlatformLabel(player)}`;
+  });
 }
 
 // ---------- Arranque ----------
 
+function setActiveFilter(value) {
+  activeFilter = value;
+  filterButtons.forEach((item) => {
+    const on = item.dataset.filter === activeFilter;
+    item.classList.toggle("active", on);
+    item.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function setActiveZone(value) {
+  activeZone = value;
+  document.querySelectorAll(".zone-filter").forEach((item) => {
+    const on = item.dataset.zone === activeZone;
+    item.classList.toggle("active", on);
+    item.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function clearFilters() {
+  searchInput.value = "";
+  setActiveFilter("all");
+  setActiveZone("all");
+  render();
+  searchInput.focus();
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+    setActiveFilter(button.dataset.filter);
     render();
   });
 });
 document.querySelectorAll(".zone-filter").forEach((button) => {
   button.addEventListener("click", () => {
     const isCard = button.classList.contains("zone-card");
-    activeZone = isCard && activeZone === button.dataset.zone ? "all" : button.dataset.zone;
-    document.querySelectorAll(".zone-filter").forEach((item) => item.classList.toggle("active", item.dataset.zone === activeZone));
+    setActiveZone(isCard && activeZone === button.dataset.zone ? "all" : button.dataset.zone);
     render();
     if (isCard) grid.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
+
+// Las animaciones en bucle se pausan cuando su bloque no está en pantalla.
+if ("IntersectionObserver" in window) {
+  const offscreen = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+  });
+  [".ticker", "#podium", "#live-strip"].forEach((selector) => {
+    const node = document.querySelector(selector);
+    if (node) offscreen.observe(node);
+  });
+}
 searchInput.addEventListener("input", render);
 sortSelect.addEventListener("change", render);
 
+document.body.classList.toggle("is-postponed", isPostponed);
 render();
 startTimeRain();
 updateEventPhase();
