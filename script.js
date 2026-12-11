@@ -4,13 +4,13 @@
 // también los usa para reconocer al jugador cuando el mod manda su nombre de Minecraft.
 const creators = [
   // ---- Zona 1 · Ricos ----
-  {"id": 1, "zone": 1, "name": "harimsito_xd", "streamPlatform": "kick", "streamName": "harimsito-xd", "aliases": ["harimsito-xd", "harimsito_xd"]}, // falta nombre de Minecraft
+  {"id": 1, "zone": 1, "name": "harimsito_xd", "minecraftName": "Harimsito_XD", "streamPlatform": "kick", "streamName": "harimsito-xd", "aliases": ["harimsito-xd", "harimsito_xd"]},
   {"id": 2, "zone": 1, "name": "ValentinaRogil", "streamName": "valentinarogil", "aliases": ["ValentinaRogil", "valentinarogil"]}, // falta nombre de Minecraft
   {"id": 3, "zone": 1, "name": "soypiini", "minecraftName": "soypiini", "streamName": "soypiini", "aliases": ["Soypiini"]},
   {"id": 4, "zone": 1, "name": "xeljota", "minecraftName": "xElJota", "streamName": "xeljota", "aliases": ["xeljota"]},
-  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "minecraftName": "Ariwoky", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla", "Ariiwoky"]},
+  {"id": 5, "zone": 1, "name": "Ari_Escamilla", "minecraftName": "Ariiwoky", "streamName": "ari_escamilla", "aliases": ["Ari_Escamilla", "Ariiwoky"]},
   {"id": 6, "zone": 1, "name": "Bambirini", "minecraftName": "Bambirinii", "streamName": "bambirini", "aliases": ["Bambirini", "bambirini", "bambirini1", "bambiriniii"]},
-  {"id": 7, "zone": 1, "name": "the_bori__", "minecraftName": "thebori", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori"]},
+  {"id": 7, "zone": 1, "name": "the_bori__", "minecraftName": "THEBORII", "streamPlatform": "tiktok", "streamName": "thebori", "aliases": ["the_bori__", "thebori", "THEBORII"]},
   {"id": 8, "zone": 1, "name": "simple_ianx", "minecraftName": "X_ianx_X", "streamName": "simple_ianx", "aliases": ["simple_ianx"]},
   {"id": 9, "zone": 1, "name": "papikayll", "minecraftName": "papikayl", "streamName": "papikayl_", "aliases": ["papikayl_", "papikayll"]},
   {"id": 10, "zone": 1, "name": "matcrash15", "minecraftName": "Matcrash_15", "streamName": "Matcrash_15", "aliases": ["Matcrash_15", "matcrash15"]},
@@ -978,7 +978,7 @@ function buildCard(player) {
   } else {
     stream.remove();
   }
-  renderMinecraftHead(node.querySelector(".avatar"), player);
+  queueHead(node.querySelector(".avatar"), player);
 
   const refs = {
     node,
@@ -1019,6 +1019,26 @@ function updateStreamBadge(player) {
   refs.stream.title = state.status === "live" && state.title
     ? `${state.title}${state.viewerCount ? ` · ${state.viewerCount} viewers` : ""}`
     : `Abrir canal en ${streamPlatformLabel(player)}: ${player.streamName}`;
+}
+
+// Las caras de las tarjetas se cargan cuando la tarjeta se acerca a la pantalla.
+const pendingHeads = new WeakMap();
+const headObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      headObserver.unobserve(entry.target);
+      const player = pendingHeads.get(entry.target);
+      pendingHeads.delete(entry.target);
+      if (player) renderMinecraftHead(entry.target, player);
+    });
+  }, { rootMargin: "400px 0px" })
+  : null;
+
+function queueHead(avatar, player) {
+  if (!headObserver) { renderMinecraftHead(avatar, player); return; }
+  pendingHeads.set(avatar, player);
+  headObserver.observe(avatar);
 }
 
 function render() {

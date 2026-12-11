@@ -325,13 +325,21 @@ body {
 .zone-count { color: var(--muted); font-size: 13px; }
 
 /* ---------- Controles ---------- */
+/* Buscador y filtros fijos arriba al recorrer la lista */
 .controls {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin: 0 -8px 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
+.controls-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .search-field { flex: 1 1 240px; display: flex; }
 .search-field input, .sort-field select {
   width: 100%;
@@ -372,7 +380,7 @@ body {
 .sort-field select { width: auto; cursor: pointer; }
 
 /* ---------- Tarjetas de jugador ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; scroll-margin-top: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; scroll-margin-top: 80px; }
 
 .player-card {
   --zone: var(--muted);
@@ -428,6 +436,7 @@ body {
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
 }
 .avatar { width: 100%; height: 100%; overflow: hidden; image-rendering: pixelated; }
+.player-card .avatar:empty { border-radius: var(--radius-sm); background: var(--raised); }
 
 .player-card h3 { max-width: 100%; margin: 12px 0 0; font-size: 15px; font-weight: 500; line-height: 20px; text-align: center; overflow-wrap: anywhere; }
 .mc-name { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 12px; }
@@ -611,8 +620,12 @@ body {
   .place-1 .avatar-ring { --cube: 48px; width: 72px; height: 72px; }
   .podium-step { width: calc(100% + 16px); margin-inline: -8px; font-size: 24px; }
   .place-1 .podium-step { font-size: 32px; }
-  .segmented { width: 100%; overflow-x: auto; }
-  .filter, .zone-chip { flex: 1 0 auto; justify-content: center; }
+  .controls { gap: 8px; margin-inline: -12px; padding: 8px 12px; }
+  .search-field { flex-basis: 100%; }
+  .grid { scroll-margin-top: 128px; }
+  .controls-filters { flex-wrap: nowrap; width: calc(100% + 24px); margin-inline: -12px; padding-inline: 12px; overflow-x: auto; scrollbar-width: none; }
+  .controls-filters::-webkit-scrollbar { display: none; }
+  .segmented, .sort-field { flex: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .player-card { padding: 12px; }
   .arm-clock .digits { font-size: clamp(13px, 4.2vw, 17px); }

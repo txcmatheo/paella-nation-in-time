@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261211-v13">
+    <link rel="stylesheet" href="styles.css?v=20261211-v14">
   </head>
   <body>
     <canvas id="time-rain" aria-hidden="true"></canvas>
@@ -109,6 +109,7 @@
           <label class="search-field">
             <input id="search" type="search" placeholder="Buscar jugador o canal" aria-label="Buscar jugador o canal" autocomplete="off">
           </label>
+          <div class="controls-filters">
           <div class="segmented" role="group" aria-label="Filtrar por zona">
             <button class="zone-filter zone-chip active" type="button" data-zone="all" aria-pressed="true">Todas</button>
             <button class="zone-filter zone-chip" type="button" data-zone="1" aria-pressed="false">Ricos</button>
@@ -129,6 +130,7 @@
               <option value="id">Número</option>
             </select>
           </label>
+          </div>
         </div>
         <div class="grid" id="players"></div>
       </section>
@@ -188,6 +190,6 @@
         // Canales que quieras mostrar en vivo aunque falle el chequeo automático.
       ];
     </script>
-    <script src="script.js?v=20261211-v31"></script>
+    <script src="script.js?v=20261211-v32"></script>
   </body>
 </html>
