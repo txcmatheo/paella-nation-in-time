@@ -692,12 +692,66 @@ function formatTime(seconds) {
 
 // Pinta un reloj y deja detrás los "8" apagados, como un display de segmentos.
 function setClock(element, seconds) {
-  if (!element) return;
+  if (!element || element.isRolling) return;
   const text = formatTime(seconds);
   if (element.textContent !== text) {
     element.textContent = text;
     element.dataset.ghost = text.replace(/[0-9-]/g, "8");
   }
+}
+
+// Cuando alguien gana o pierde tiempo, las cifras que cambian ruedan hasta el nuevo valor:
+// hacia arriba si gana, hacia abajo si pierde.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function rollClock(element, player, change) {
+  if (!element || element.isRolling || reducedMotion.matches || typeof element.animate !== "function") return;
+  const from = element.textContent;
+  const to = formatTime(currentSeconds(player));
+  if (from === to || from.length !== to.length || !/^[\d:]+$/.test(from)) return;
+
+  const step = change >= 0 ? 1 : -1;
+  const columns = [];
+  const parts = [...to].map((target, index) => {
+    if (target === from[index]) return document.createTextNode(target);
+    const cell = document.createElement("span");
+    cell.className = "roll-cell";
+    const column = document.createElement("span");
+    column.className = "roll-column";
+    let digit = Number(from[index]);
+    const digits = [digit];
+    while (digit !== Number(target)) {
+      digit = (digit + step + 10) % 10;
+      digits.push(digit);
+    }
+    // Al perder tiempo la columna se apila al revés para que baje.
+    if (step < 0) digits.reverse();
+    column.append(...digits.map((value) => {
+      const line = document.createElement("span");
+      line.textContent = value;
+      return line;
+    }));
+    cell.append(column);
+    columns.push({ column, count: digits.length });
+    return cell;
+  });
+
+  element.isRolling = true;
+  element.dataset.ghost = to.replace(/[0-9]/g, "8");
+  element.replaceChildren(...parts);
+  const duration = 600;
+  const stagger = 30;
+  columns.forEach(({ column, count }, index) => {
+    const end = `translateY(${-((count - 1) / count) * 100}%)`;
+    column.animate(
+      { transform: step > 0 ? ["translateY(0)", end] : [end, "translateY(0)"] },
+      { duration, delay: (columns.length - 1 - index) * stagger, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+    );
+  });
+  setTimeout(() => {
+    element.isRolling = false;
+    element.textContent = "";
+    setClock(element, currentSeconds(player));
+  }, duration + columns.length * stagger);
 }
 
 function formatDelta(seconds) {
@@ -816,7 +870,7 @@ function applyModPayload(payload, ageMs = 0) {
 }
 
 // Clases del mod (config/pit/social_classes.json) -> zonas de la web.
-const zoneByClass = { alta: 1, rica: 1, ricos: 1, "1": 1, media: 2, "2": 2, baja: 3, pobre: 3, pobres: 3, "3": 3 };
+const zoneByClass = { alta: 1, rico: 1, rica: 1, ricos: 1, "1": 1, media: 2, "2": 2, baja: 3, pobre: 3, pobres: 3, "3": 3 };
 function zoneFromClass(value) {
   if (value === undefined || value === null) return null;
   return zoneByClass[String(value).trim().toLowerCase()] || null;
@@ -923,8 +977,11 @@ function updateFeedStatus() {
 
 function flashDelta(player, change) {
   pushTicker(player, change);
+  rollClock(podiumRefs.get(player.id), player, change);
+  if (sheetPlayer === player) rollClock(el("sheet-time"), player, change);
   const refs = cardRefs.get(player.id);
   if (!refs) return;
+  rollClock(refs.time, player, change);
   refs.delta.textContent = formatDelta(change);
   refs.delta.className = `delta show ${change >= 0 ? "up" : "down"}`;
   clearTimeout(refs.deltaTimer);
@@ -969,7 +1026,8 @@ function buildCard(player) {
   } else {
     zoneTag.remove();
   }
-  node.querySelector("h3").textContent = player.name;
+  node.querySelector(".card-open").textContent = player.name;
+  node.dataset.id = player.id;
   node.dataset.zone = player.zone || "";
   node.querySelector(".mc-name").textContent = player.minecraftName;
 
@@ -1041,8 +1099,18 @@ function queueHead(avatar, player) {
   headObserver.observe(avatar);
 }
 
+let gridKey = "";
 function render() {
   const list = visiblePlayers();
+  // Mismo orden: solo se actualizan los datos, sin mover tarjetas.
+  const key = list.map((player) => player.id).join(",");
+  if (key && key === gridKey) {
+    list.forEach(updateCard);
+    updateStats();
+    return;
+  }
+  gridKey = key;
+  const focused = grid.contains(document.activeElement) ? document.activeElement : null;
   const existing = new Map(cardRefs);
   cardRefs.clear();
   grid.replaceChildren();
@@ -1071,6 +1139,7 @@ function render() {
       grid.append(buildCard(player));
     }
   });
+  if (focused?.isConnected) focused.focus({ preventScroll: true });
   updateStats();
 }
 
@@ -1173,8 +1242,14 @@ function updatePodium(withTime) {
       avatar.className = "avatar";
       ring.append(avatar);
       renderHead3D(avatar, player);
+      item.dataset.id = player.id;
       const name = document.createElement("h3");
-      name.textContent = player.name;
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "card-open";
+      open.setAttribute("aria-haspopup", "dialog");
+      open.textContent = player.name;
+      name.append(open);
       const zone = document.createElement("span");
       zone.className = "zone-tag";
       if (player.zone && zones[player.zone]) { zone.textContent = zones[player.zone].short; zone.dataset.zone = player.zone; }
@@ -1257,6 +1332,7 @@ function tick() {
     if (player) updateCard(player);
   });
   updateStats();
+  updateSheet();
   updateFeedStatus();
 }
 
@@ -1278,7 +1354,74 @@ async function refreshStreamStatuses() {
   }));
   updateStats();
   renderLiveStrip();
+  updateSheet();
 }
+
+// ---------- Ficha de jugador ----------
+
+const sheet = el("player-sheet");
+let sheetPlayer = null;
+
+function updateSheet() {
+  if (!sheetPlayer) return;
+  const player = sheetPlayer;
+  const state = playerState(player);
+  setClock(el("sheet-time"), currentSeconds(player));
+  sheet.dataset.state = state;
+  el("sheet-state").textContent = state === "dead" || state === "unknown" || player.online === null
+    ? stateLabels[state]
+    : `${stateLabels[state]} · ${player.online ? "online" : "offline"}`;
+
+  const stream = streamStates.get(player.id);
+  const isLive = Boolean(player.streamName) && stream?.status === "live";
+  const viewers = Number(stream?.viewerCount);
+  el("sheet-live").hidden = !isLive;
+  el("sheet-live").textContent = isLive && viewers > 0
+    ? `En directo · ${viewers.toLocaleString("es-MX")} espectadores`
+    : "En directo";
+  const channel = el("sheet-channel");
+  channel.hidden = !player.streamName;
+  el("sheet-no-channel").hidden = Boolean(player.streamName);
+  if (player.streamName) {
+    channel.href = streamUrl(player);
+    channel.textContent = `${isLive ? "Ver en directo en" : "Ver canal en"} ${streamPlatformLabel(player)}`;
+  }
+}
+
+function openSheet(player) {
+  sheetPlayer = player;
+  el("sheet-number").textContent = `#${String(player.id).padStart(3, "0")}`;
+  const zone = el("sheet-zone");
+  zone.hidden = !zones[player.zone];
+  zone.textContent = zones[player.zone]?.label || "";
+  zone.dataset.zone = player.zone || "";
+  el("sheet-name").textContent = player.name;
+  el("sheet-mc").textContent = player.minecraftName;
+  // Una cara nueva cada vez: así una skin que tarde no pisa la del siguiente jugador.
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  el("sheet-head").replaceChildren(avatar);
+  updateSheet();
+  sheet.showModal();
+  renderHead3D(avatar, player);
+}
+
+function openSheetFrom(event) {
+  if (event.target.closest("a")) return;
+  const card = event.target.closest("[data-id]");
+  const player = card && players.find((item) => String(item.id) === card.dataset.id);
+  if (!player || typeof sheet.showModal !== "function") return;
+  // El foco vuelve al nombre del jugador al cerrar.
+  card.querySelector(".card-open")?.focus({ preventScroll: true });
+  openSheet(player);
+}
+
+grid.addEventListener("click", openSheetFrom);
+el("podium").addEventListener("click", openSheetFrom);
+el("sheet-close").addEventListener("click", () => sheet.close());
+sheet.addEventListener("click", (event) => { if (event.target === sheet) sheet.close(); });
+sheet.addEventListener("close", () => { sheetPlayer = null; });
 
 // ---------- Franja "En directo ahora" ----------
 
@@ -1327,6 +1470,33 @@ function renderLiveStrip() {
 
 // ---------- Arranque ----------
 
+// El fondo del filtro activo se desliza de una opción a otra (clip-path, sin mover el diseño).
+const segments = [...document.querySelectorAll(".segmented")].map((group) => {
+  const indicator = document.createElement("span");
+  indicator.className = "segment-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  group.prepend(indicator);
+  group.classList.add("has-indicator");
+  return { group, indicator };
+});
+
+function moveIndicators(animate = true) {
+  segments.forEach(({ group, indicator }) => {
+    const active = group.querySelector("button.active");
+    if (!active || !group.offsetWidth) return;
+    const left = active.offsetLeft - indicator.offsetLeft;
+    const right = indicator.offsetWidth - left - active.offsetWidth;
+    if (!animate) indicator.style.transition = "none";
+    indicator.style.clipPath = `inset(0 ${right}px 0 ${left}px round 6px)`;
+    if (!animate) { void indicator.offsetWidth; indicator.style.transition = ""; }
+  });
+}
+
+if ("ResizeObserver" in window) {
+  const resized = new ResizeObserver(() => moveIndicators(false));
+  segments.forEach(({ group }) => resized.observe(group));
+}
+
 function setActiveFilter(value) {
   activeFilter = value;
   filterButtons.forEach((item) => {
@@ -1334,6 +1504,7 @@ function setActiveFilter(value) {
     item.classList.toggle("active", on);
     item.setAttribute("aria-pressed", String(on));
   });
+  moveIndicators();
 }
 
 function setActiveZone(value) {
@@ -1343,6 +1514,7 @@ function setActiveZone(value) {
     item.classList.toggle("active", on);
     item.setAttribute("aria-pressed", String(on));
   });
+  moveIndicators();
 }
 
 function clearFilters() {
@@ -1382,6 +1554,7 @@ searchInput.addEventListener("input", render);
 sortSelect.addEventListener("change", render);
 
 document.body.classList.toggle("is-postponed", isPostponed);
+moveIndicators(false);
 render();
 startTimeRain();
 updateEventPhase();

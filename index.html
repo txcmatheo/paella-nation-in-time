@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261211-v14">
+    <link rel="stylesheet" href="styles.css?v=20261218-v15">
   </head>
   <body>
     <canvas id="time-rain" aria-hidden="true"></canvas>
@@ -141,6 +141,29 @@
       </footer>
     </main>
 
+    <dialog class="player-sheet" id="player-sheet" aria-labelledby="sheet-name">
+      <div class="sheet-body">
+        <div class="sheet-top">
+          <span class="player-number" id="sheet-number"></span>
+          <span class="zone-tag" id="sheet-zone"></span>
+          <button class="sheet-close" id="sheet-close" type="button" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="avatar-ring" id="sheet-head"></div>
+        <h2 id="sheet-name"></h2>
+        <p class="mc-name" id="sheet-mc"></p>
+        <div class="arm-clock">
+          <strong class="digits" id="sheet-time">--:--:--:--</strong>
+          <span class="clock-units" aria-hidden="true"><i>d</i><i>h</i><i>m</i><i>s</i></span>
+        </div>
+        <p class="sheet-state" id="sheet-state"></p>
+        <p class="sheet-live" id="sheet-live" hidden></p>
+        <a class="sheet-channel" id="sheet-channel" target="_blank" rel="noopener"></a>
+        <p class="sheet-no-channel" id="sheet-no-channel" hidden>Sin canal registrado</p>
+      </div>
+    </dialog>
+
     <template id="player-card-template">
       <article class="player-card">
         <span class="zone-stripe" aria-hidden="true"></span>
@@ -150,7 +173,7 @@
           <a class="stream-status" target="_blank" rel="noopener"></a>
         </div>
         <div class="avatar-ring"><div class="avatar" aria-hidden="true"></div></div>
-        <h3></h3>
+        <h3><button class="card-open" type="button" aria-haspopup="dialog"></button></h3>
         <p class="mc-name"></p>
         <div class="arm-clock">
           <strong class="digits player-time">00:00:00:00</strong>
@@ -190,6 +213,6 @@
         // Canales que quieras mostrar en vivo aunque falle el chequeo automático.
       ];
     </script>
-    <script src="script.js?v=20261211-v32"></script>
+    <script src="script.js?v=20261218-v33"></script>
   </body>
 </html>
